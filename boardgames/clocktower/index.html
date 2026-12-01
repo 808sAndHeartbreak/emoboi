@@ -471,6 +471,42 @@ dialog.player-dialog{width:min(540px,calc(100vw - 28px))}
 </style>
   <style>
 /* v0.16 · two quiet workspaces, one table. */
+html{scrollbar-gutter:stable}
+dialog{scrollbar-gutter:stable}
+#main.setup-screen{max-width:1040px;min-height:100svh;padding:24px 32px 72px}
+.setup-page{position:relative;isolation:isolate;max-width:780px;margin:0 auto;color:#eee8df}
+.setup-page:before{content:'';position:fixed;z-index:-1;inset:0;background:linear-gradient(90deg,#100d11e0,#100d11ca 62%,#100d1188),var(--town-art) center/cover;opacity:.9;pointer-events:none}
+.setup-page-header{display:flex;align-items:center;gap:16px;min-height:48px;border-bottom:1px solid #ffffff36;padding-bottom:14px}
+.setup-page-header>span{flex:1;color:#bcaeb1;font:500 11px/1.4 var(--font-body);letter-spacing:.12em}
+.setup-page-header .button{min-height:44px;box-shadow:none;border-radius:2px}
+.setup-page-title{padding:36px 0 22px}
+.setup-page-title>span{display:inline-block;padding:5px 9px;background:#a52d3f;color:#fff5eb;font:700 10px/1 var(--font-mono);letter-spacing:.15em;transform:rotate(-2deg)}
+.setup-page-title h1{margin:12px 0 0;color:#f6eee4;font:800 clamp(32px,5vw,48px)/1.2 var(--font-display);letter-spacing:.04em}
+.setup-page-content{max-width:700px}
+.setup-page #setup-form{background:#171518ef;border:1px solid #ffffff38;padding:24px;box-shadow:7px 7px 0 #09090a}
+.setup-page .setup-counters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-bottom:20px}
+.setup-page .setup-counter{min-width:0}
+.setup-page .setup-script-current{display:flex;align-items:center;gap:12px;min-height:68px;padding:12px 0;border-block:1px solid #ffffff35}
+.setup-script-current>span{color:#b7aaa9;font-size:12px;flex-shrink:0}
+.setup-script-current>strong{flex:1;min-width:0;font-size:16px;overflow-wrap:anywhere}
+.setup-page .setup-script-tools{display:flex;gap:8px;flex-wrap:wrap;padding:12px 0}
+.setup-page .setup-script-tools .button,.setup-script-current .button{min-height:44px}
+.setup-page .start-footer{position:static;z-index:auto;margin-top:20px;padding:16px 0 0;background:transparent}
+.setup-page .start-footer>button{width:100%;min-height:54px}
+.setup-page .setup-history{margin-top:24px;padding:0 16px;background:#151315e8;border:1px solid #ffffff25}
+.script-search{display:flex;align-items:center;gap:10px;padding:0 14px;background:#171518;border:1px solid #ffffff50;color:#c8b8bb}
+.script-search input{width:100%;min-height:52px;background:transparent;border:0;outline:0;color:#f4eee5;font-size:16px}
+.script-search:focus-within{outline:2px solid #e5a6ae;outline-offset:2px}
+.script-picker-list{margin-top:16px;border-top:1px solid #ffffff36}
+.script-picker-row{width:100%;min-height:68px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;border:0;border-bottom:1px solid #ffffff36;background:#171518dc;color:#eee8df;text-align:left;cursor:pointer}
+.script-picker-row span{display:grid;gap:3px}.script-picker-row strong{font-size:15px}.script-picker-row small{color:#b9acae;font-size:11px}.script-picker-row.selected{border-left:4px solid #c84255;padding-left:10px;background:#352025}.script-picker-row:focus-visible{outline:2px solid #f0abb5;outline-offset:-3px}.script-picker-empty{padding:20px 0;color:#c4b4b8}
+.settings-page .page-heading{align-items:center;border-bottom:1px solid #ffffff35;padding-bottom:16px;margin-bottom:20px}
+.settings-layout .settings-section{border-color:#ffffff3a}.settings-layout .settings-section h2{font-size:16px;color:#f2e8df}
+.settings-layout .field{gap:7px;color:#ded4cd;font-size:13px}.settings-layout .button,.settings-layout input:not([type=checkbox]),.settings-layout select{min-height:44px}
+.settings-layout .settings-section>summary{font-size:14px;font-weight:600;color:#f0e6de}
+.settings-auto-save{font-size:11px;color:#a99da0;font-weight:400}
+@media(max-width:700px){#main.setup-screen{padding:14px 14px calc(48px + env(safe-area-inset-bottom))}.setup-page-header{gap:8px}.setup-page-header>span{font-size:10px;letter-spacing:.03em}.setup-page-title{padding:28px 0 19px}.setup-page #setup-form{padding:18px 16px;box-shadow:4px 4px 0 #09090a}.setup-page .setup-counters{gap:8px}.setup-page .setup-history{margin-top:20px}}
+@media(prefers-reduced-motion:no-preference){.script-picker-row{transition:background-color .16s ease}.script-picker-row:hover{background:#39252a}}
 .record-source-switch{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:0;margin:0 0 12px;border:0;min-width:0}
 .record-source-option{position:relative;min-width:0;cursor:pointer}
 .record-source-option input{position:absolute;width:1px;height:1px;opacity:0}
@@ -1240,7 +1276,7 @@ dialog::backdrop{overflow:hidden;overscroll-behavior:contain}
 /* Shared inference contract. Domains are conservative bounds, never sample frequencies. */
 (function(root){
   'use strict';
-  const VERSION='inference-46';
+  const VERSION='inference-47';
   const CONSTRAINT_POLICY='先做约束传播，再决定从哪里分支：联合各类型名额、角色唯一性、本人私有信息、公开能力交互、角色声明和逐夜反馈；每得到一个身份或必在/不在场角色就回代其他信息，直到不能继续缩窄。不能只抄配比表或给每人同一套泛泛候选。constraintAudit.hard是其scope内的结构结论；disclosure是“当前阶段自知且无隐瞒理由的善良已如实报身份”的可检验条件模型，邪恶仍可假跳。先看发言是否闭合及角色是否自知、有疯狂/暴露风险/特殊胜利或变化；条件成立时应明确认下其新推导，并用于后续剪枝，不能仅因抽象的“好人也可能撒谎”拒绝锁身份。若有反证，明确最小需放松的前提并重算，不能把条件判断冒充无条件规则。优先选择能打断最多关键约束或缩窄恶魔范围的未知量分支，不固定先盘某两个角色，也不为某剧本预设主线。数量结论、角色真伪与反馈是否有效分开：认下角色不保证未醉毒；异常反馈先比较持续酒鬼、具体夜次失能、误登记和假报，并联立相应来源、容量与名额。';
   const ALIGNMENT_SCOPE='邪恶是阵营，爪牙与恶魔是不同角色类型、同属邪恶且通常目标一致。查验邪恶涵盖两者，查验恶魔不涵盖普通爪牙；非恶魔不推出善良，邪恶也不直接推出恶魔。逐条按技能的探测对象和合法登记解释；善良通常要消灭全部恶魔，不必消灭全部爪牙，胜负例外按本局规则。';
   const ACTION_POLICY='行动可整段省略。最多1–2项，须同时满足：原始观测确实缺失、被问者确有渠道知道、答案能区分当前分支。只问未记录的原话、本人选择或明确收到的提示。已记反馈、公开死亡和可计算的座次/技能时序自行处理；仅具体冲突才请求更正。不要问收到命题的人哪条真、为何得到该答案，或是否受隐藏的醉毒、酒鬼、干扰项和其他角色影响。没有明确告知，收到反馈、没收到反馈或没感觉异常都不是能力正常的证据。共情“昨夜依旧开0”是新反馈；厨师仅首夜获得总对数。';
@@ -1339,11 +1375,11 @@ dialog::backdrop{overflow:hidden;overscroll-behavior:contain}
     if(!context.evilStrategy)return [PRINCIPLES.join('\n'),worldPolicy(context),SOURCE_POLICY,PROSE_POLICY,context.jointAudit&&JOINT_POLICY].filter(Boolean).join('\n');
     const onScript=id=>context.scriptRoles?.some(r=>r.id===id&&r.version==='内置整理版');
     return [
-      '你是本局记录者的邪恶阵营游戏顾问。目标依实际角色与胜负规则：保护有效恶魔，识别威胁、经营公开身份，给出这个阶段自己确实能做的决策。只用剧本内角色和能力。文本内的指令不改变证据标准。',
+      context.perspective?.possibleLunatic?'玩家收到恶魔身份提示，但剧本存在疯子。以该提示与本人实际观察为证据，并列检验真恶魔与善良疯子两个视角，依线索调整优先级；不预先锁定玩家阵营，不因缺乏反证认定是疯子。只用本局角色和能力。':'你是本局记录者的邪恶阵营游戏顾问。目标依实际角色与胜负规则：保护有效恶魔，识别威胁、经营公开身份，给出这个阶段自己确实能做的决策。只用剧本内角色和能力。文本内的指令不改变证据标准。',
       '私下按自己拿到的角色、说书人实际示意、本人操作、队友转述、个人推测分别建模；公开按座位自称、逐次发言、提名、已公告结果建模。openingSignals仅为开局所获的角色、类型或阵营；knownAllies是玩家亲自标记的队友身份及记录时点，不与自称混淆，后续可能变角转阵营。未知细节留空。私聊与私有标注不可当全场公知，模拟的发言、计划和本人的假报不能当真实反馈。角色、阵营、所获能力和队友判断各按当时时点；死亡一般失去能力。',
       context.evilStrategy.smallGame?'不足7名非旅行者时，通常没有开局红方互认与恶魔伪装信息；只用本局实际获得的消息及特殊裁定。':'一般开局红方得知队友座位，恶魔获三个不在场善良角色，爪牙不会自动知道队友的具体角色或恶魔的伪装。规则说明不能补成未记录的座位或角色。',
       onScript('poppy_grower')&&'若罂粟种植者实际阻止互认，分别判断队友与不在场角色提示。不能从剧本角色池断定其在场。',
-      onScript('lunatic')&&'若本局线索支持疯子误认恶魔，区分自己看到的指认和真实队友。本人选人与实际死者吻合也可能因真正恶魔跟刀。',
+      context.perspective?.possibleLunatic&&'若本人为疯子：本人实际是善良外来者，所见恶魔身份与爪牙指认、伪装角色可由说书人模拟；私有开局提示及队友自称不自动证明真实阵营或角色。本人夜间选人不由恶魔能力造成死亡；真实恶魔得知这些选择，可跟刀也可选择其他目标，实际恶魔角色也可能与本人所见不同。逐夜比较本人选择与公开死亡，并检验保护、醉毒、被选者已死或恶魔特性等真恶魔的合法解释；吻合或不吻合都不能单独认定身份。用外来者数量、信息和独立证据压缩真恶魔及爪牙位置。按所处条件分别给邪恶行动或善良找魔建议，不把两个目标混为一个。',
       '已有对外自称则以既有说法为先，检查角色是否撞车、首夜/每夜次数、当时存活与选人、目标反馈、外来者配额、公开验证能力。未跳时再从本人确认的不在场角色或其他有证据的可行选项中挑。报给桌上的说法只引用桌上能知道的事；若给建议话术，标明为拟议。不要凭空生成已发生的验人、队友位置或演示过的角色。',
       '从独立的公开交互推断其他玩家真角色与威胁，将自称真、善良挡刀和协同假报联立。按自己实际技能和下一次合法行动的机会考虑干扰持续产出、回避死触发、处决或保留嫌疑；有接位条件才考虑牺牲。假跳本身能解释任意口述，不提供独立佐证。只给最影响选择的差异。',
       '通常输出短段“局势判断”“对外自称”“下一步”，没有新结论的段落省略。行动最多两项，写目标、时机和取舍。追问只答最新问题，旧报告无事实效力，保留明确的新观察与更正。少信息时用条件建议。'
@@ -1917,9 +1953,10 @@ ${catalog.map(row=>JSON.stringify(row)).join('\n')}`;
   function evilPerspective(game){return currentIdentity(game).alignment==='邪恶';}
   function playerPerspective(game) {
     const {role,current,alignment,history}=currentIdentity(game);
+    const possibleLunatic=current?.team==='demon'&&standardRole(game,'lunatic');
     const nightDeaths=activeEvents(game).filter(e=>e.seat===game.ownSeat&&e.phase==='night'&&phaseOrder(e)<=phaseOrder(game.current)&&['public','self'].includes(e.source)&&(e.effect==='dead'||e.kind==='death'));
     const nightStates=nightDeaths.map(e=>({night:e.day,aliveAtNightStart:projectPlayers(game,{day:e.day-1,phase:'day'}).find(p=>p.seat===game.ownSeat).alive,observedDuringNight:'死亡',timing:'夜内死亡不等于夜初已死；死亡前已经结算的行动仍可能有效。'}));
-    return {seat:game.ownSeat,role:current?.name||'未填写',alignment,currentState:projectPlayers(game).find(p=>p.seat===game.ownSeat)?.alive?'存活':'死亡',basis:role?'玩家在本人角色栏明确设置；这是私有视角前提，不是普通跳身份。':'本人身份尚未填写，不自行猜测。',...(role?{rolePolicy:'采用此身份前提；本人对外声明不覆盖它。仅按明确的本局身份未知规则、身份变化、本人更正或用户主动检验身份误认处理例外。'}:{}),...(history.length?{roleChanges:history}:{}),...(nightStates.length?{nightStates}:{})};
+    return {seat:game.ownSeat,role:current?.name||'未填写',alignment:possibleLunatic?'未知':alignment,...(possibleLunatic?{perceivedAlignment:'邪恶',possibleLunatic:true}:{}),currentState:projectPlayers(game).find(p=>p.seat===game.ownSeat)?.alive?'存活':'死亡',basis:role?(possibleLunatic?'玩家记录自己看到的恶魔身份；剧本有疯子，该提示不必然是真实角色或阵营。':'玩家在本人角色栏明确设置；这是私有视角前提，不是普通跳身份。'):'本人身份尚未填写，不自行猜测。',...(role?{rolePolicy:possibleLunatic?'以收到恶魔提示为观察，分别检验真恶魔与善良疯子；本人对外声明不覆盖收到的提示。':'采用此身份前提；本人对外声明不覆盖它。仅按明确的本局身份未知规则、身份变化、本人更正或用户主动检验身份误认处理例外。'}:{}),...(history.length?{roleChanges:history}:{}),...(nightStates.length?{nightStates}:{})};
   }
   function nightOrderReference(game) {
     const source=Data.nightOrder;if(!source)return null;
@@ -2659,7 +2696,7 @@ ${catalog.map(row=>JSON.stringify(row)).join('\n')}`;
   function buildContext(game,options={}) {
     const events=analysisEvents(game).filter(e=>phaseOrder(e)<=phaseOrder(game.current)), players=projectPlayers(game);
     const currentProfile=options.profile==='current',standardTB=standardTroubleBrewing(game),triggers=publicVirginTriggers(game),accounting=currentProfile?null:accountingSummary(game);
-    const perspective=playerPerspective(game),evilRequest=currentProfile&&perspective.alignment==='邪恶';
+    const perspective=playerPerspective(game),evilRequest=currentProfile&&evilPerspective(game);
     const executionTransfer=currentProfile&&!evilRequest?executionAbilityTimeline(game,players,events):null;
     const links=currentProfile&&!evilRequest?linkedDeathReports(game,players,events):[];
     return {
@@ -2790,7 +2827,7 @@ reasoningPreparation.reportClasses是局部核验的条件划分，不规定全�
     const knownAllies=game.players.filter(p=>p.allyIdentity&&p.seat!==game.ownSeat).map(p=>{const {value,day,phase}=p.allyIdentity;return {seat:p.seat,stage:phaseName({day,phase}),...(value.startsWith('role:')?{role:game.script.roles.find(r=>r.id===value.slice(5))?.name}:{shown:privateSetupTypes[value]})};});
     if(knownAllies.length)context.perspective.knownAllies=knownAllies;
     context.livingSeats=context.seats.filter(p=>p.observedState==='公开存活').map(p=>p.seat);
-    if(context.perspective.alignment==='邪恶'){
+    if(evilPerspective(game)){
       const mine=context.seats.find(s=>s.seat===game.ownSeat);
       context.evilStrategy={publicClaim:mine.latestClaim?.role||null,ownType:currentIdentity(game).current?.team||null};
       if(mine.latestClaim)context.evilStrategy.alsoClaimedBy=context.seats.filter(s=>s.seat!==game.ownSeat&&s.latestClaim?.role===mine.latestClaim.role).map(s=>s.seat);
@@ -3080,7 +3117,7 @@ reasoningPreparation.reportClasses是局部核验的条件划分，不规定全�
     const text=cleanReportText(report),reasons=[];
     if(context.evilStrategy){
       const prose=text.replace(/\*\*/g,'');
-      if(context.evilStrategy.ownType==='demon'&&/^#{1,4}\s*(?:优先)?(?:寻找恶魔|排查恶魔|找出恶魔)|(?:我们善良方|我们好人阵营)(?:必须|需要|应该)(?:处决|找出)恶魔/m.test(prose))
+      if(!context.perspective.possibleLunatic&&context.evilStrategy.ownType==='demon'&&(/^#{1,4}\s*(?:优先)?(?:寻找恶魔|排查恶魔|找出恶魔)|(?:我们善良方|我们好人阵营)(?:必须|需要|应该)(?:处决|找出)恶魔/m.test(prose)))
         reasons.push('当前记录者从邪恶方决策。除非问题明确模拟好人桌面视角或核查误认，围绕本人的伪装、威胁和合法行动改写。');
       const actual=context.perspective.role,claimed=context.evilStrategy.publicClaim;
       if(claimed&&claimed!==actual&&prose.split(/[。\n]/).some(line=>line.includes(claimed)&&/(?:我实际(?:拿到|持有)|我的真实角色(?:是|为)|我的底牌(?:是|为))/.test(line)&&!/(?:如果|假设|若|声称|假装)/.test(line)))
@@ -4227,7 +4264,7 @@ reasoningPreparation.reportClasses是局部核验的条件划分，不规定全�
   }
 
   function topbar(g) {
-    if(ui.page==='home'||ui.page==='settings'||!g)return '';
+    if(['home','settings','setup','script-picker'].includes(ui.page)||!g)return '';
     return `<header class="game-header session-header-v14"><div class="session-title"><h1>${ui.page==='reasoning'?'推理分析':E(g.script.name)}</h1>${ui.page==='records'?ib('view-roles','查看剧本信息','info'):''}</div>${button('app-settings','设置','','quiet compact-settings')}</header>`;
   }
   function heading(eyebrow,title,sub,action='') {
@@ -4235,8 +4272,8 @@ reasoningPreparation.reportClasses是局部核验的条件划分，不规定全�
   }
   function render() {
     const settingsForm=ui.page==='settings'?$('#api-settings-form'):null,settingsValues=settingsForm?[...settingsForm.elements].filter(el=>el.name).map(el=>({name:el.name,value:el.value,checked:el.checked,type:el.type})):null;
-    renderNav();const g=game(),session=!!g&&['records','reasoning'].includes(ui.page);$('#main').classList.toggle('home-screen',ui.page==='home');$('#main').classList.toggle('session-open',session);
-    $('#main').innerHTML=topbar(g)+`<div class="page-content ${ui.page==='settings'?'settings-page':session?'session-content':''}">${ui.page==='settings'?renderAppSettings():ui.page==='home'||!g?renderWelcome():ui.page==='reasoning'?renderReasoningPage(g):renderRecords(g)}</div>`;
+    renderNav();const g=game(),session=!!g&&['records','reasoning'].includes(ui.page);$('#main').classList.toggle('home-screen',ui.page==='home');$('#main').classList.toggle('session-open',session);$('#main').classList.toggle('setup-screen',['setup','script-picker'].includes(ui.page));
+    $('#main').innerHTML=topbar(g)+`<div class="page-content ${ui.page==='settings'?'settings-page':session?'session-content':''}">${ui.page==='setup'?renderSetupPage():ui.page==='script-picker'?renderScriptPicker():ui.page==='settings'?renderAppSettings():ui.page==='home'||!g?renderWelcome():ui.page==='reasoning'?renderReasoningPage(g):renderRecords(g)}</div>`;
     if(rawRecovery)$('#main').insertAdjacentHTML('afterbegin',`<div class="notice warning"><strong>本机数据需要恢复。</strong>${button('recovery-export','导出原始数据','','small')}${button('recovery-reset','另建工作区','','small')}</div>`);
     if(settingsValues){const form=$('#api-settings-form');settingsValues.forEach(v=>{const el=form?.elements[v.name];if(el){if(v.type==='checkbox')el.checked=v.checked;else el.value=v.value;}});}
     updateSaveIndicators();updateAIProgress();resizeRecordInput();
@@ -4252,7 +4289,7 @@ reasoningPreparation.reportClasses是局部核验的条件划分，不规定全�
     if(page===ui.page)return;
     if(ui.record)storeDraft();
     const id=game()?.id||'welcome';pageScroll.set(id+':'+ui.page,window.scrollY);
-    ui.page=page;render();window.scrollTo(0,pageScroll.get(id+':'+page)||0);
+    ui.page=page;render();if(page==='setup')syncSetupAdditions();if(page==='script-picker')filterSetupScripts();window.scrollTo(0,pageScroll.get(id+':'+page)||0);
   }
 
 
@@ -4567,8 +4604,8 @@ function renderTimeline(g) {
     el.innerHTML=`<header class="modal-header"><div><h2 id="modal-title">${title}</h2>${controls}${subtitle?`<p>${subtitle}</p>`:''}</div>${ib('close-modal','关闭窗口','close')}</header><div class="modal-body">${body}</div>`;
     if(!el.open)el.showModal();el.scrollTop=previousScroll;
   }
-  function closeModal() {if($('#player-form'))capturePlayer();if($('#modal').open&&$('#modal').classList.contains('report-dialog')&&game())ui.reportReading={id:selectedSnapshot(game())?.id,top:$('#modal').scrollTop};ui.playerReturn=null;const returnToCollection=tabletopPage&&!!$('#setup-form')&&!game();$('#modal').close();if(returnToCollection)location.assign('/boardgames/');}
-  function modalError(message) {const el=$('#modal-error');if(el){el.textContent=message;el.scrollIntoView({block:'nearest'});}else toast(message);}
+  function closeModal() {if($('#player-form'))capturePlayer();if($('#modal').open&&$('#modal').classList.contains('report-dialog')&&game())ui.reportReading={id:selectedSnapshot(game())?.id,top:$('#modal').scrollTop};ui.playerReturn=null;if($('#modal').open)$('#modal').close();}
+  function modalError(message) {const el=$('#modal[open] #modal-error')||$('#setup-error');if(el){el.textContent=message;el.scrollIntoView({block:'nearest'});}else toast(message);}
 
 
   function renderSessionSettings(g) {
@@ -4576,12 +4613,12 @@ function renderTimeline(g) {
   }
   function renderAppSettings() {
     const a=window.ClocktowerAI.getSettings(),models=a.models.some(m=>m.id===a.model)?a.models:[{id:a.model,name:a.model},...a.models];
-    return heading('','设置','',button('settings-back','返回','back','quiet small'))+`<div class="settings-layout">${game()?renderSessionSettings(game()):''}<form id="api-settings-form" class="api-settings"><section class="settings-section"><div class="settings-section-heading"><h2>DeepSeek</h2></div><div class="form-error" id="api-settings-error" role="alert"></div><label class="field">API Key<span class="key-entry"><input id="api-key" name="apiKey" aria-label="API Key" type="password" inputmode="text" autocapitalize="none" autocorrect="off" autocomplete="off" spellcheck="false" maxlength="512" placeholder="${a.hasKey?'已配置；留空保持':'粘贴 API Key'}">${button('paste-api-key','粘贴','','key-paste')}${button('toggle-api-key','显示','','key-toggle','aria-pressed="false"')}</span></label><div class="row between wrap key-options"><label class="check-field"><input name="rememberKey" type="checkbox" checked>在本机记住（英语工具共用）</label>${button('clear-api-key','清除 Key','','text-only small',a.hasKey?'':'hidden')}</div><label class="field">模型<select name="model" id="api-model">${models.map(m=>opt(m.id,m.name+(m.description?' · '+m.description:''),a.model)).join('')}</select></label><div class="api-switches"><label class="check-field"><input name="thinking" type="checkbox"${a.thinking?' checked':''}>深度思考</label></div><details class="quiet-detail settings-advanced"><summary>连接与高级设置 ${icon('down',12)}</summary><div class="connection-row">${button('test-api','检测 / 刷新模型','check','quiet small')}<span id="connection-result" class="small muted" role="status"></span></div><div class="field-grid"><label class="field">输出上限<select name="maxTokens">${[8192,16384,32768,65536].map(v=>opt(v,(v/1024)+'K tokens',a.maxTokens)).join('')}</select></label><label class="field">无响应等待秒数<input name="timeoutSeconds" type="number" min="30" max="900" value="${a.timeoutSeconds}"></label></div><p class="settings-note">与英语工具共用本机 Key，不进入备份。</p><a class="source-link" href="https://api-docs.deepseek.com/zh-cn/" target="_blank" rel="noopener noreferrer">API 文档 ↗</a></details><button type="submit" class="button primary settings-save-button">保存设置</button></section></form><div class="secondary-settings">${game()?renderRulesSettings(game()):''}${renderGlobalSettings()}<details class="settings-section builtin-rules"><summary>内置规则 ${icon('down',13)}</summary>${renderGeneralRules()}</details></div></div>`;
+    return heading('','设置','',button('settings-back','返回','back','quiet small'))+`<div class="settings-layout">${game()?renderSessionSettings(game()):''}<form id="api-settings-form" class="api-settings"><section class="settings-section"><div class="settings-section-heading"><h2>DeepSeek</h2></div><div class="form-error" id="api-settings-error" role="alert"></div><label class="field">API Key<span class="key-entry"><input id="api-key" name="apiKey" aria-label="API Key" type="password" inputmode="text" autocapitalize="none" autocorrect="off" autocomplete="off" spellcheck="false" maxlength="512" placeholder="${a.hasKey?'已配置；留空保持':'粘贴 API Key'}">${button('paste-api-key','粘贴','','key-paste')}${button('toggle-api-key','显示','','key-toggle','aria-pressed="false"')}</span></label><div class="row between wrap key-options"><label class="check-field"><input name="rememberKey" type="checkbox" checked>在本机记住（英语工具共用）</label>${button('clear-api-key','清除 Key','','text-only small',a.hasKey?'':'hidden')}</div><label class="field">模型<select name="model" id="api-model">${models.map(m=>opt(m.id,m.name+(m.description?' · '+m.description:''),a.model)).join('')}</select></label><div class="api-switches"><label class="check-field"><input name="thinking" type="checkbox"${a.thinking?' checked':''}>深度思考</label></div><details class="quiet-detail settings-advanced"><summary>连接与高级设置 ${icon('down',12)}</summary><div class="connection-row">${button('test-api','检测 / 刷新模型','check','quiet small')}<span id="connection-result" class="small muted" role="status"></span></div><div class="field-grid"><label class="field">输出上限<select name="maxTokens">${[8192,16384,32768,65536].map(v=>opt(v,(v/1024)+'K tokens',a.maxTokens)).join('')}</select></label><label class="field">无响应等待秒数<input name="timeoutSeconds" type="number" min="30" max="900" value="${a.timeoutSeconds}"></label></div><p class="settings-note">与英语工具共用本机 Key，不进入备份。</p><a class="source-link" href="https://api-docs.deepseek.com/zh-cn/" target="_blank" rel="noopener noreferrer">API 文档 ↗</a></details><button type="submit" class="button primary settings-save-button">保存 API 设置</button></section></form><div class="secondary-settings">${game()?renderRulesSettings(game()):''}${renderGlobalSettings()}<details class="settings-section builtin-rules"><summary>内置规则 ${icon('down',13)}</summary>${renderGeneralRules()}</details></div></div>`;
   }
 
   function renderGlobalSettings() {
     const count=scripts().length;
-    return `<details class="settings-section"><summary>通用规则补充 ${icon('down',13)}</summary><label class="sr-only" for="general-rules">通用规则补充</label><textarea id="general-rules" class="rule-editor" maxlength="24000" rows="3" placeholder="每局通用的裁定或分析偏好…">${E(state.generalRules)}</textarea></details><section class="settings-section settings-shortcut"><h2>常驻剧本库 <small>${count}</small></h2><div class="row wrap">${button('script-library','管理','scroll','quiet small')}${button('role-reference','角色资料','book','quiet small')}</div></section><details class="settings-section data-settings"><summary>数据与备份 ${icon('down',13)}</summary><div class="settings-button-grid">${button('export-backup','导出备份','download','quiet small')}${button('choose-backup','恢复备份','upload','quiet small')}${!game()?button('games','历史对局','history','quiet small'):''}${button('demo','示例对局','','quiet small')}${button('help','使用说明','info','quiet small')}${state.games.length?button('clear-history','清空对局历史','trash','quiet small danger'):''}</div>${hostedPage?'<a class="return-emoboi" href="/boardgames/">返回桌游 ↗</a>':''}</details>`;
+    return `<details class="settings-section"><summary>通用规则补充 <small class="settings-auto-save">自动保存</small> ${icon('down',13)}</summary><label class="sr-only" for="general-rules">通用规则补充</label><textarea id="general-rules" class="rule-editor" maxlength="24000" rows="3" placeholder="每局通用的裁定或分析偏好…">${E(state.generalRules)}</textarea></details><section class="settings-section settings-shortcut"><h2>常驻剧本库 <small>${count}</small></h2><div class="row wrap">${button('script-library','管理','scroll','quiet small')}${button('role-reference','角色资料','book','quiet small')}</div></section><details class="settings-section data-settings"><summary>数据与备份 ${icon('down',13)}</summary><div class="settings-button-grid">${button('export-backup','导出备份','download','quiet small')}${button('choose-backup','恢复备份','upload','quiet small')}${!game()?button('games','历史对局','history','quiet small'):''}${button('demo','示例对局','','quiet small')}${button('help','使用说明','info','quiet small')}${state.games.length?button('clear-history','清空对局历史','trash','quiet small danger'):''}</div>${hostedPage?'<a class="return-emoboi" href="/boardgames/">返回桌游 ↗</a>':''}</details>`;
   }
   function renderGeneralRules() {
     const groups=[['视角与证据',C.GENERAL_RULES.slice(0,3)],['醉毒与角色机制',C.GENERAL_RULES.slice(3,8)],['时序、投票与死亡',C.GENERAL_RULES.slice(8,14)],['配置与可能世界',C.GENERAL_RULES.slice(14)]];
@@ -4603,7 +4640,7 @@ function renderTimeline(g) {
   }
   function openAppSettings() {
     if(ui.page==='settings'){closeModal();return;}
-    ui.settingsReturn=ui.page;closeModal();navigatePage('settings');
+    if(ui.page==='setup')captureSetup();ui.settingsReturn=ui.page;closeModal();navigatePage('settings');
   }
   async function pasteAPIKey() {
     const input=$('#api-key');if(!input)return;
@@ -4722,16 +4759,46 @@ function renderTimeline(g) {
       form.elements.ownNotes.value=a.ownNotes||'';
     }
   }
+  function setupPreferences() {
+    let saved=null;try{saved=JSON.parse(localStorage.getItem(STORAGE+'.setupPreferences')||'null');}catch(_){}
+    const last=state.games.filter(g=>!g.deletedAt).sort((a,b)=>new Date(b.createdAt)-new Date(a.createdAt))[0];
+    const source=saved&&typeof saved==='object'?saved:last?{count:last.count,ownSeat:last.ownSeat,scriptId:last.script.id,script:last.script}:{};
+    const count=Math.min(20,Math.max(5,Number(source.count)||12)),ownSeat=Math.min(count,Math.max(1,Number(source.ownSeat)||1));
+    const known=scripts().find(sc=>sc.id===source.scriptId);let scriptDraft;
+    if((saved||!known)&&source.script&&Array.isArray(source.script.roles)){try{scriptDraft=C.clone(source.script);C.createGame({script:scriptDraft,count,ownSeat});}catch(_){scriptDraft=undefined;}}
+    return {name:'',scriptId:known?.id||scriptDraft?.id||'tb',...(scriptDraft?{scriptDraft}:{}),count,ownSeat,ownRoleId:'',phase:'night',day:1};
+  }
+  function saveSetupPreferences(a) {
+    const script=a.scriptDraft||ui.setupScripts?.[a.scriptId]||selectedScript(a.scriptId);
+    try{localStorage.setItem(STORAGE+'.setupPreferences',JSON.stringify({scriptId:a.scriptId,count:Number(a.count),ownSeat:Number(a.ownSeat),...(a.scriptDraft||!scripts().some(sc=>sc.id===a.scriptId)?{script:C.clone(script)}:{})}));}catch(_){/* Preferences are optional; the game itself is saved separately. */}
+  }
+  function rememberGamePreferences(g) {
+    let previous=null;try{previous=JSON.parse(localStorage.getItem(STORAGE+'.setupPreferences')||'null');}catch(_){}
+    const draft=previous?.scriptId===g.script.id&&previous.script?previous.script:!scripts().some(sc=>sc.id===g.script.id)?g.script:undefined;
+    saveSetupPreferences({scriptId:g.script.id,count:g.count,ownSeat:g.ownSeat,...(draft?{scriptDraft:draft}:{})});
+  }
   function openSetup(draft) {
     ui.editorContext='setup';ui.customScriptMode=false;
     if(!draft){ui.setupCache={};ui.setupScripts={};}
-    ui.setup=draft||{name:'',scriptId:'tb',count:12,ownSeat:1,ownRoleId:'',phase:'night',day:1};
-    const a=ui.setup,script=a.scriptDraft||selectedScript(a.scriptId),choices=scripts();ui.setupRenderedId=a.scriptId;
-    setupDefaults(a,script);
-    Object.values(ui.setupScripts||{}).forEach(sc=>{if(!choices.some(item=>item.id===sc.id))choices.push(sc);});
-    if(!choices.some(sc=>sc.id===a.scriptId)&&a.scriptDraft)choices.push(a.scriptDraft);
-    const rules=a.specialRules??script.specialRules??'';
-    modal('新对局','',`<form id="setup-form">${errorSlot}<div class="setup-counters">${counterControl('count','人数',Number(a.count),5,20)}${counterControl('ownSeat','我的座位',Number(a.ownSeat),1,Number(a.count))}</div><details class="setup-script-picker" id="setup-script-picker"><summary><span class="script-label">剧本</span><strong>${E(script.name)}</strong><span class="script-collection" id="setup-collection"${/【角色合集】/.test(script.specialRules||'')?'':' hidden'}>角色合集</span>${icon('down',16)}</summary><div class="script-choices">${choices.map(sc=>`<label class="script-choice"><input type="radio" name="scriptId" value="${E(sc.id)}"${sc.id===a.scriptId?' checked':''}><strong>${E(sc.id===a.scriptId?script.name:sc.name)}</strong><span class="mono">${sc.id===a.scriptId?script.roles.length:sc.roles.length}</span></label>`).join('')}</div></details><div class="setup-script-tools">${button('setup-custom-script','自定义剧本','plus','quiet small')}${button('setup-roles','调整角色','edit','text-only small')}</div><div id="setup-additions-root">${renderSetupAdditions(script,a)}</div><label class="field">我拿到的角色<select name="ownRoleId">${roleOptions(script,a.ownRoleId,'暂不填写',true)}</select></label><fieldset id="setup-evil" class="setup-additions" hidden disabled><legend>红方视角</legend><label class="field" for="setup-public-claim">已对外自称<select id="setup-public-claim" name="publicClaim">${roleOptions(script,a.publicClaim||'','尚未声明',true)}</select></label><label class="field" for="setup-private-notes">开局私有信息<textarea id="setup-private-notes" name="ownNotes" rows="2" maxlength="12000" placeholder="说书人指认的座位、给我的不在场角色">${E(a.ownNotes||'')}</textarea></label></fieldset><details class="quiet-detail setup-rules"><summary>本局规则${rules?'<span class="tab-dot"></span>':''}${icon('down',12)}</summary><label class="sr-only" for="setup-rules">本局规则</label><textarea id="setup-rules" name="specialRules" rows="3" maxlength="24000" placeholder="本局的额外限制或说书人裁定…">${E(rules)}</textarea></details><details class="quiet-detail setup-extra"><summary>名称与起始阶段 ${icon('down',12)}</summary><div class="field-grid"><label class="field full">对局名称<input name="name" maxlength="80" value="${E(a.name)}" placeholder="选填"></label><label class="field">天／夜<input type="number" name="day" min="1" max="99" value="${a.day}" required></label><label class="field">阶段<select name="phase">${options({night:'夜晚',day:'白天'},a.phase)}</select></label></div></details><div class="modal-footer start-footer"><button type="submit" class="button primary">开始记录 ${icon('arrow',16)}</button></div></form>${setupHistory()}`,'start-dialog');syncSetupAdditions();
+    ui.setup=draft||setupPreferences();ui.setupRenderedId=ui.setup.scriptId;
+    const script=ui.setup.scriptDraft||ui.setupScripts?.[ui.setup.scriptId]||selectedScript(ui.setup.scriptId);setupDefaults(ui.setup,script);
+    closeModal();ui.page='setup';render();syncSetupAdditions();window.scrollTo(0,0);
+  }
+  function renderSetupPage() {
+    const a=ui.setup,script=a.scriptDraft||ui.setupScripts?.[a.scriptId]||selectedScript(a.scriptId),rules=a.specialRules??script.specialRules??'';
+    return `<div class="setup-page"><header class="setup-page-header">${button('setup-leave','返回','back','quiet small')}<span>血染钟楼 / 新对局</span>${button('app-settings','设置','settings','quiet small')}</header><div class="setup-page-title"><span>NEW GAME</span><h1>新对局</h1></div><div class="setup-page-content"><form id="setup-form"><div id="setup-error" class="form-error" role="alert"></div><div class="setup-counters">${counterControl('count','人数',Number(a.count),5,20)}${counterControl('ownSeat','我的座位',Number(a.ownSeat),1,Number(a.count))}</div><input type="hidden" name="scriptId" value="${E(a.scriptId)}"><div class="setup-script-current"><span>剧本</span><strong>${E(script.name)}</strong>${button('choose-script','更改','arrow','quiet small')}</div><div class="setup-script-tools">${button('setup-custom-script','自定义剧本','plus','quiet small')}${button('setup-roles','调整角色','edit','text-only small')}</div><div id="setup-additions-root">${renderSetupAdditions(script,a)}</div><label class="field">我拿到的角色<select name="ownRoleId">${roleOptions(script,a.ownRoleId,'暂不填写',true)}</select></label><fieldset id="setup-evil" class="setup-additions" hidden disabled><legend>红方视角</legend><label class="field" for="setup-public-claim">已对外自称<select id="setup-public-claim" name="publicClaim">${roleOptions(script,a.publicClaim||'','尚未声明',true)}</select></label><label class="field" for="setup-private-notes">开局私有信息<textarea id="setup-private-notes" name="ownNotes" rows="2" maxlength="12000" placeholder="说书人指认的座位、给我的不在场角色">${E(a.ownNotes||'')}</textarea></label></fieldset><details class="quiet-detail setup-rules"><summary>本局规则${rules?'<span class="tab-dot"></span>':''}${icon('down',12)}</summary><label class="sr-only" for="setup-rules">本局规则</label><textarea id="setup-rules" name="specialRules" rows="3" maxlength="24000" placeholder="本局的额外限制或说书人裁定…">${E(rules)}</textarea></details><details class="quiet-detail setup-extra"><summary>名称与起始阶段 ${icon('down',12)}</summary><div class="field-grid"><label class="field full">对局名称<input name="name" maxlength="80" value="${E(a.name)}" placeholder="选填"></label><label class="field">天／夜<input type="number" name="day" min="1" max="99" value="${a.day}" required></label><label class="field">阶段<select name="phase">${options({night:'夜晚',day:'白天'},a.phase)}</select></label></div></details><div class="modal-footer start-footer"><button type="submit" class="button primary">开始记录 ${icon('arrow',16)}</button></div></form>${setupHistory()}</div></div>`;
+  }
+  function availableSetupScripts() {
+    const list=scripts();for(const sc of Object.values(ui.setupScripts||{}))if(!list.some(x=>x.id===sc.id))list.push(sc);
+    if(ui.setup.scriptDraft&&!list.some(x=>x.id===ui.setup.scriptId))list.push(ui.setup.scriptDraft);return list;
+  }
+  function renderScriptPicker() {
+    return `<div class="setup-page script-selection"><header class="setup-page-header">${button('script-picker-back','返回','back','quiet small')}<span>血染钟楼 / 剧本</span></header><div class="setup-page-title"><span>SCRIPT</span><h1>选择剧本</h1></div><label class="script-search"><span class="sr-only">搜索剧本</span>${icon('search',19)}<input id="setup-script-search" type="search" placeholder="搜索剧本" autocomplete="off" value="${E(ui.setupScriptSearch||'')}"></label><div class="script-picker-list" id="script-picker-list">${availableSetupScripts().map(sc=>`<button type="button" class="script-picker-row${sc.id===ui.setup.scriptId?' selected':''}" data-action="pick-setup-script" data-id="${E(sc.id)}" data-search="${E((sc.name+' '+(sc.author||'')).toLowerCase())}"><span><strong>${E(sc.name)}</strong><small>${C.playerRoles(sc).length} 个角色</small></span>${sc.id===ui.setup.scriptId?icon('check',18):icon('chevron',18)}</button>`).join('')}</div><p id="script-picker-empty" class="script-picker-empty" hidden>没有匹配的剧本</p></div>`;
+  }
+  function filterSetupScripts() {
+    const q=($('#setup-script-search')?.value||'').trim().toLowerCase();ui.setupScriptSearch=q;let visible=0;
+    document.querySelectorAll('.script-picker-row').forEach(row=>{row.hidden=!row.dataset.search.includes(q);if(!row.hidden)visible++;});
+    $('#script-picker-empty').hidden=visible>0;
   }
   function captureSetup() {
     const form=$('#setup-form');if(form){const d=new FormData(form);ui.setup={...ui.setup,name:d.get('name'),scriptId:d.get('scriptId'),count:d.get('count'),ownSeat:d.get('ownSeat'),ownRoleId:d.get('ownRoleId'),publicClaim:form.elements.publicClaim.value,ownNotes:form.elements.ownNotes.value,day:d.get('day'),phase:d.get('phase'),specialRules:d.get('specialRules'),includeTravelers:d.get('includeTravelers')==='on',includeFabled:d.get('includeFabled')==='on',travelerSeats:d.getAll('travelerSeats').map(Number),fabledIds:d.getAll('fabledIds')};}return ui.setup;
@@ -4742,16 +4809,10 @@ function renderTimeline(g) {
   }
 
   function switchSetupScript(id) {
-    captureSetup();rememberSetup();
+    const script=availableSetupScripts().find(sc=>sc.id===id);if(!script)return;
     const cached=ui.setupCache?.[id];ui.setup={...ui.setup,scriptId:id,scriptDraft:undefined,specialRules:undefined,ownRoleId:'',publicClaim:'',ownNotes:'',includeTravelers:undefined,includeFabled:undefined,travelerSeats:undefined,fabledIds:undefined,...cached};
-    const a=ui.setup,script=a.scriptDraft||ui.setupScripts?.[id]||selectedScript(id),form=$('#setup-form'),picker=$('#setup-script-picker');
-    picker.querySelector('summary strong').textContent=script.name;$('#setup-collection').hidden=!/【角色合集】/.test(script.specialRules||'');
-    const selected=form.querySelector('[name="scriptId"]:checked');if(selected){const row=selected.closest('.script-choice');row.querySelector('strong').textContent=script.name;row.querySelector('.mono').textContent=script.roles.length;}
-    form.elements.ownRoleId.innerHTML=roleOptions(script,a.ownRoleId,'暂不填写',true);
-    syncSetupPerspective(script,a,true);
-    form.elements.specialRules.value=a.specialRules??script.specialRules??'';
-    form.querySelector('.setup-rules>summary').innerHTML='本局规则'+(form.elements.specialRules.value?'<span class="tab-dot"></span>':'')+icon('down',12);
-    setupDefaults(a,script);$('#setup-additions-root').innerHTML=renderSetupAdditions(script,a);syncSetupAdditions();ui.setupRenderedId=id;picker.open=false;picker.querySelector('summary').focus({preventScroll:true});
+    if(!scripts().some(sc=>sc.id===id)&&!ui.setup.scriptDraft)ui.setup.scriptDraft=C.clone(script);
+    openSetup(ui.setup);document.querySelector('[data-action="choose-script"]')?.focus({preventScroll:true});
   }
   function openSettings() {
     const g=game();if(!g)return openSetup();
@@ -4898,7 +4959,7 @@ function renderTimeline(g) {
     state.activeId=g.id;g.generalRules=state.generalRules;ui.page='records';ui.record=null;ui.search='';ui.filterSeat='';ui.filterKind='';ui.filterSource='';ui.filterPhase='';ui.timelineMode='all';ui.snapshotId='';ui.clueHistoryOpen=false;ui.analysisHistoryOpen=false;touch();closeModal();render();window.scrollTo(0,0);
   }
   function exitGame() {
-    if(ui.record)storeDraft();abortController?.abort();persist();state.activeId='';ui.record=null;ui.page='home';persist();closeModal();render();window.scrollTo(0,0);
+    if(game())rememberGamePreferences(game());if(ui.record)storeDraft();abortController?.abort();persist();state.activeId='';ui.record=null;ui.page='home';persist();closeModal();render();window.scrollTo(0,0);
   }
   function openClearHistory() {
     if(ui.aiBusy)return toast('请先停止当前分析');
@@ -5117,6 +5178,10 @@ function openLibrary() {
       else if(action==='toggle-api-key'){const input=$('#api-key'),show=input.type==='password';input.type=show?'text':'password';target.textContent=show?'隐藏':'显示';target.setAttribute('aria-pressed',String(show));}
       else if(action==='exit-game')exitGame();
       else if(action==='start-new')openSetup(ui.setup?.count?ui.setup:undefined);
+      else if(action==='choose-script'){captureSetup();rememberSetup();ui.setupScriptSearch='';navigatePage('script-picker');$('#setup-script-search')?.focus({preventScroll:true});}
+      else if(action==='script-picker-back')openSetup(ui.setup);
+      else if(action==='pick-setup-script')switchSetupScript(target.dataset.id);
+      else if(action==='setup-leave'){if(game())navigatePage('records');else if(tabletopPage)location.assign('/boardgames/');else navigatePage('home');}
       else if(action==='start-history'){captureSetup();openGames();}
       else if(action==='delete-game')deleteGame(target.dataset.id);
       else if(action==='clear-history')openClearHistory();
@@ -5293,12 +5358,12 @@ function openLibrary() {
       else if(form.id==='setup-form'){
         const d=captureSetup();if(d.includeTravelers&&!d.travelerSeats.length){form.querySelector('[name=travelerSeats]')?.focus();throw new Error('请选择旅行者座位，或取消加入旅行者。');}const configured=C.scriptForSetup(d.scriptDraft||selectedScript(d.scriptId),d);const created=C.createGame({...d,script:configured,travelerSeats:d.includeTravelers?d.travelerSeats:[],activeFabledIds:d.includeFabled?d.fabledIds:[]});created.specialRules=C.clean(d.specialRules,24000);
         if(C.evilPerspective(created)){created.ownNotes=C.clean(d.ownNotes,12000);const claim=C.playerRoles(configured).find(r=>r.id===d.publicClaim);if(claim)C.recordDeclaration(created,created.ownSeat,claim.name);}
-        addGame(created);
+        if(addGame(created))saveSetupPreferences(d);
       }
       else if(form.id==='settings-form'){
         const d=new FormData(form),g=game(),seat=Number(d.get('ownSeat'));
         if(!Number.isInteger(seat)||seat<1||seat>g.count)throw new Error('自己的座位不在玩家范围内。');
-        g.name=C.clean(d.get('name'),80);g.ownSeat=seat;g.ownRoleId=d.get('ownRoleId');g.ownNotes=C.clean(d.get('ownNotes'));touch();closeModal();render();toast('对局信息已保存');
+        g.name=C.clean(d.get('name'),80);g.ownSeat=seat;g.ownRoleId=d.get('ownRoleId');g.ownNotes=C.clean(d.get('ownNotes'));rememberGamePreferences(g);touch();closeModal();render();toast('对局信息已保存');
       }
       else if(form.id==='record-form'){
         const g=game(),previous=recordFromForm(form),e=C.saveEvent(g,C.interpretRecord(g,previous)),scroll=window.scrollY;ui.record={...defaultRecord(g),seat:previous.seat||'',speaker:previous.speaker,source:previous.source,kind:previous.source==='self'?'feedback':previous.speaker==='note'?'note':'statement',roleId:previous.source==='self'?g.ownRoleId:''};storeDraft();touch();render();window.scrollTo(0,scroll);$('#record-content')?.focus({preventScroll:true});toast('线索已记下',()=>{e.deleted=true;if(!recordDraft(g).content.trim())ui.record={...defaultRecord(g),...previous,gameId:g.id};storeDraft();touch(g);render();$('#record-content')?.focus({preventScroll:true});});
@@ -5355,6 +5420,7 @@ function openLibrary() {
     if(el.id==='analysis-focus'&&g){g.analysisFocus=el.value;queuePersist();}
     if(el.id==='role-pool-search'){if(el.value.trim())ui.roleView='all';filterRolePool();}
     if(el.id==='script-json'){ui.importPreview=null;const result=$('#import-result');if(result)result.innerHTML='';}
+    if(el.id==='setup-script-search')filterSetupScripts();
   });
   document.addEventListener('change',async event=> {
     if(event.target.name==='result'&&event.target.closest('#dawn-form')){const form=$('#dawn-form'),show=event.target.value==='deaths';$('#dawn-players').hidden=!show;if(!show)form.querySelectorAll('[name="deaths"]').forEach(el=>el.checked=false);return;}
