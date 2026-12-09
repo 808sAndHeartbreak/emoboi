@@ -2005,7 +2005,7 @@ function nightActionMarkup(step){
   const responders=call&&!confidence?actors.filter(seat=>correctActor(g,g.players[seat-1],id,key)):actors;
   const lowerSeats=call&&g.mode==='dual'?g.players.filter(p=>{
     const s=playerStatus(g,p,key),lower=s.order[1];
-    return s.active!==lower&&s.remaining.includes(lower)&&p.cards[lower]===id;
+    return p.cards[s.active]!==id&&s.remaining.includes(lower)&&p.cards[lower]===id;
   }).map(p=>p.seat):[];
   const lowerMessage=lowerSeats.length?lowerSeats.map(seat=>seat+' 号').join('、')+'将'+step.name+'置于下层，'+(responders.length?'本环节无需睁眼。':'故无人响应。'):'';
   const callText=call?(confidence?step.name+'请睁眼。':responders.length?responders.map(seat=>seat+' 号').join('、')+step.name+'请睁眼。':''):'';
