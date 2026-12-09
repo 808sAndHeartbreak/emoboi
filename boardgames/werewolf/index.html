@@ -216,7 +216,7 @@ h3{font-size:15px;font-weight:650}
 .rule-divider{border-top:1px solid var(--line);margin-top:16px;padding-top:16px}
 .source-links{font-size:12px;line-height:1.8;color:var(--muted);margin-top:20px}
 .source-links a{color:var(--accent);display:inline-block;min-height:44px;padding:10px 0;margin-right:12px}
-.reveal{position:fixed;inset:var(--view-top) 0 auto;margin:0;padding:0;width:100%;height:var(--view-height);max-height:none;max-width:none;border:0;background:#152a20;color:#f1f5e9;overflow:hidden}
+.reveal{position:fixed;inset:0 0 auto;margin:0;padding:0;width:100%;height:100vh;height:100dvh;max-height:none;max-width:none;border:0;background:#152a20;color:#f1f5e9;overflow:hidden}
 .reveal::backdrop{background:#152a20}
 .reveal-inner{width:min(100%,500px);height:100%;margin:auto;padding:calc(10px + env(safe-area-inset-top)) 22px calc(15px + env(safe-area-inset-bottom));display:flex;flex-direction:column}
 .reveal-head{min-height:48px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex:none;color:#bbcfb8;font-size:14px}
@@ -1084,6 +1084,59 @@ body[data-screen=game][data-game-tab=notes] main,body[data-screen=game][data-gam
 @media(max-width:359px){.owner-context strong{font-size:18px}.owner-context b{font-size:14px}.roster-camp{font-size:16px}.roster-tag{font-size:12px}.roster-seat{min-height:143px;padding-inline:10px}.camp-summary strong{font-size:20px}.camp-summary{gap:6px}.camp-summary b{font-size:13px}.player-hand-detail .mini-role{padding-inline:10px}.player-hand-detail .mini-role strong{font-size:18px}.status-switch{min-width:83px;gap:5px}.status-switch>span{font-size:12px}.field .player-note-editor{min-height:190px}.journal-all .journal-entry-open,.journal-all .journal-entry-text{padding-inline:8px;gap:7px}.journal-all .journal-entry strong{font-size:15px}.journal-all .journal-entry p{font-size:14px}}
 @media(max-height:650px){.owner-context strong{font-size:18px}.owner-context b{font-size:13px}.field .player-note-editor{min-height:180px}.player-pager{margin-bottom:12px}.player-hand-detail .mini-role{min-height:65px}.journal-all .journal-phase-head{min-height:48px}.journal-all .journal-phase{padding-bottom:13px}}
 @media(prefers-reduced-motion:reduce){.flow-row.just-recorded .check-button.done>span{animation:none}.status-switch>i,.status-switch>i:after{transition:none}}
+
+/* Keep the reveal in one viewport, with a stationary header and actions. */
+.reveal-inner{padding-top:max(8px,env(safe-area-inset-top));padding-bottom:max(18px,env(safe-area-inset-bottom));padding-left:max(18px,env(safe-area-inset-left));padding-right:max(18px,env(safe-area-inset-right))}
+.reveal-body{overflow-anchor:none;scroll-padding-block:12px}
+.reveal-body.is-identity .identity-owner{position:static;margin-top:0;box-shadow:none}
+.identity-stack{perspective:none;padding:4px 5px 5px 4px}
+.reveal .identity,.reveal .identity-skill::details-content{transition:none}
+.identity.dual-identity.upper::before{display:none}
+.identity.dual-identity.identity-active{outline:3px solid #ef5263;outline-offset:2px}
+.identity-strip{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.identity-status{margin-left:auto;color:#594735;font-size:12px;font-weight:700}
+.identity-active .identity-status{color:#a9263e}
+.copy-label{display:inline-flex;align-items:center;padding:1px 5px;background:var(--black);color:var(--paper-bright);font:700 .75rem/1.5 var(--body-font);white-space:nowrap}
+
+.night-list{display:grid;gap:8px}
+.night-step{display:grid;gap:7px;padding:12px;border:1px solid var(--line);background:var(--paper-bright);scroll-margin-top:calc(var(--header-height) + 62px)}
+.night-step h3{font-size:16px}
+.night-step p,.night-hint{color:#65523d;font-size:13px;line-height:1.55;overflow-wrap:break-word}
+.night-step.night-prompt{background:transparent;border:0;border-bottom:1px solid var(--line);padding-block:8px}
+.night-input{display:grid;grid-template-columns:minmax(0,1fr) minmax(135px,1.15fr);align-items:center;gap:8px;color:var(--black);font-size:14px;font-weight:650}
+.night-input :is(select,textarea){width:100%;min-width:0;min-height:44px;padding:8px;border:1px solid #a3917a;background:var(--paper);color:var(--black);font-size:16px}
+.night-input:has(textarea){grid-template-columns:1fr}
+.night-step .night-result{color:#8d2435;font-weight:750}
+.night-wake{border:0;padding:0;min-width:0}
+.night-wake legend{margin-bottom:5px;font-size:13px;font-weight:750}
+.night-wake-buttons{display:flex;gap:5px;flex-wrap:wrap}
+.night-wake-buttons button{min-width:44px;min-height:44px;padding-inline:7px}
+.night-hint.potion-stock{margin-top:-4px}
+.dawn-summary{font-size:18px;font-weight:800;margin-bottom:14px}
+.dawn-events{display:grid;gap:4px;list-style:none;padding:0;margin:6px 0 14px}
+.dawn-events li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:5px 12px;padding:8px;border:1px solid var(--line);font-size:14px}
+.dawn-events li span{color:#65523d}
+.dawn-shot{margin-bottom:8px}
+.record-bar .text-action{min-height:44px}
+
+.roster-grid.dual-roster{display:grid;grid-template-columns:minmax(0,1fr);gap:6px}
+.dual-player-row{display:grid;grid-template-columns:44px repeat(2,minmax(0,1fr));gap:5px;padding:5px 0;border-bottom:1px solid var(--line)}
+.dual-player-seat{color:var(--black);background:transparent;border:0;padding:3px;display:grid;place-content:center;gap:2px;min-height:44px}
+.dual-player-seat strong{font:800 22px/1 var(--number-font)}
+.dual-player-seat small{font-size:10px;overflow-wrap:anywhere}
+.dual-card-cell{display:grid;grid-template-columns:minmax(0,1fr) auto;align-content:start;align-items:center;gap:3px;padding:4px;border:1px solid var(--line);background:var(--paper-bright);min-width:0}
+.dual-card-cell.is-active,.player-hand-detail .mini-role.active{border-color:#b82843;box-shadow:inset 0 0 0 1px #b82843}
+.dual-card-role{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 4px;font-size:14px;line-height:1.25;overflow-wrap:anywhere}
+.dual-card-role>span:first-child{color:#65523d;font-size:11px}
+.dual-card-state{display:grid;place-items:center;min-width:44px;min-height:44px;padding:2px 4px;border:1px solid #a3917a;background:var(--paper);color:var(--black);font-weight:700;font-size:12px;white-space:nowrap}
+button.dual-card-state[aria-checked=false]{color:#912338;background:#f5dce1;border-color:#ad5263}
+.dual-card-cell.is-lost .dual-card-role>strong{text-decoration:line-through;color:#6f6254}
+.dual-card-cell>p,.player-ability-log{grid-column:1/-1;color:#65523d;font-size:12px;line-height:1.4;overflow-wrap:anywhere}
+.player-hand-detail .mini-role:has(.player-ability-log){display:grid;grid-template-columns:minmax(0,1fr) auto}
+.player-ability-log ul{padding-left:16px;margin:2px 0 0}
+.dual-player-seat,.dual-card-state,.night-wake-buttons button,.reveal button{touch-action:manipulation}
+.reveal button:active:not(:disabled){transform:none}
+@media(max-width:359px){.dual-card-cell{grid-template-columns:1fr}.dual-card-state{justify-self:stretch}.dual-card-role{min-height:22px}}
 @media(prefers-reduced-motion:reduce){.status-switch.just-changed>i:after{animation:none}}
 
 .collection-return{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 10px;color:var(--paper-bright);font-size:13px;text-decoration:none;border:1px solid #7b6c5b}.collection-return:focus-visible{outline:3px solid var(--red);outline-offset:3px}
@@ -1142,24 +1195,7 @@ function animateReveal(phase){
   applyEditorialArt();
   const key=(revealContext?.targetSeat||'')+':'+phase;if(key===motionMemory.revealKey)return;motionMemory.revealKey=key;
   if(!canMove())return;const node=document.querySelector(phase==='cover'?'.handoff-card':'.identity-stack');if(!node)return;
-  node.animate(phase==='cover'?[{transform:'translateY(15px)',opacity:.4},{transform:'translateY(0)',opacity:1}]:[{transform:'perspective(900px) rotateX(-9deg) translateY(12px)',opacity:.45},{transform:'perspective(900px) rotateX(0) translateY(0)',opacity:1}],{duration:360,easing:'cubic-bezier(.16,1,.3,1)'});
-}
-function animateCardSwap(boxes){
-  if(!canMove()||boxes.length!==2)return;
-  const cards=Array.from(document.querySelectorAll('#reveal .identity'));cards.forEach((card,i)=>{card.getAnimations().forEach(a=>a.cancel());const own=card.getBoundingClientRect(),before=boxes[1-i];card.animate([{transform:`translateY(${before.top-own.top}px) rotate(${i?3:-3}deg)`},{transform:'translateY(0) rotate(0)'}],{duration:420,easing:'cubic-bezier(.16,1,.3,1)'});});
-}
-function targetControl(target,actorSeat,kind,recordSeat,label,disabled=false,emptyLabel='空过'){
-  const g=state.game,name=target?String(target).padStart(2,'0')+' 号':'未选择 / '+emptyLabel;
-  if(disabled)return `<div class="field target-field"><span>${label}</span><div class="target-static">${target?name:emptyLabel}</div></div>`;
-  return `<div class="field target-field"><span>${label}</span><details class="target-chooser" data-target-seat="${recordSeat||'team'}"><summary aria-label="${label}：${esc(name)}"><span>${target?'<b>'+String(target).padStart(2,'0')+'</b><small>号</small>':esc(name)}</span>${icon('next')}</summary><div class="target-options"><div class="target-number-grid">${g.players.filter(p=>playerStatus(g,p,actionContext.key).alive||String(p.seat)===String(target)).map(p=>{const denied=p.seat===actorSeat&&(kind==='inspect'||(kind==='save'&&(g.config.rules.witchSelf==='never'||(g.config.rules.witchSelf==='first'&&g.phase>firstNightIndex(g)))));return `<button class="${String(target)===String(p.seat)?'selected':''}" data-action="chooseTarget" data-seat="${recordSeat||''}" data-value="${p.seat}" ${denied?'disabled':''} aria-label="${p.seat}号${denied?'，不可选择':''}" aria-pressed="${String(target)===String(p.seat)}">${String(p.seat).padStart(2,'0')}</button>`}).join('')}</div><button class="target-empty ${!target?'selected':''}" data-action="chooseTarget" data-seat="${recordSeat||''}" data-value="" aria-pressed="${!target}">${emptyLabel}</button></div></details></div>`;
-}
-function chooseActionTarget(button,recordSeat,value){
-  if(recordSeat)draftRecord(recordSeat).target=value;else actionDraft.target=value;
-  const chooser=button.closest('.target-chooser'),summary=chooser?.querySelector('summary'),label=chooser?.closest('.target-field')?.firstElementChild.textContent||'行动目标';
-  if(summary){summary.querySelector('span').innerHTML=value?'<b>'+String(value).padStart(2,'0')+'</b><small>号</small>':actionContext.id==='wolves'?'未选择 / 空刀':'未选择 / 空过';summary.setAttribute('aria-label',label+'：'+(value?value+' 号':actionContext.id==='wolves'?'空刀':'空过'));summary.focus({preventScroll:true})}
-  chooser?.querySelectorAll('[data-action=chooseTarget]').forEach(option=>{const chosen=String(option.dataset.value)===String(value);option.classList.toggle('selected',chosen);option.setAttribute('aria-pressed',String(chosen))});
-  if(chooser)chooser.open=false;
-  const result=recordSeat?document.getElementById('record-result-'+recordSeat):document.getElementById('action-result');if(result){result.innerHTML=recordSeat?recordResultMarkup(recordSeat):actionResultMarkup();inkAnimate(result.firstElementChild)}
+  node.animate([{opacity:.55},{opacity:1}],{duration:180,easing:'ease-out'});
 }
 function installSheetDrag(){
   const sheet=document.getElementById('sheet');let gesture=null;
@@ -1190,7 +1226,7 @@ const ROLE_BANK={
   whitewolfking:{name:'白狼王',camp:'wolf',night:'team',order:30,skill:'随狼人睁眼；白天自爆时可带走一名玩家。双身份按生效身份与本局桌规结算，由主持人记录实际倒牌。'},
   wolfking:{name:'狼王',camp:'wolf',night:'team',order:30,skill:'随狼人睁眼。出局后的狼枪资格和可触发的死亡方式须在开局前约定。'},
   wolfbeauty:{name:'狼美人',camp:'wolf',night:'every',order:20,skill:'每晚魅惑一人，再参与狼队行动。牵连死亡和技能顺序按开局约定结算。'},
-  copy:{name:'复刻牌',camp:'god',night:'first',order:0,skill:'复制同一玩家另一张牌的身份与技能，并置于下身份。双复刻不能同手。'},
+  copy:{name:'复制',camp:'god',night:'none',order:0,skill:'复制同一玩家另一张牌的身份与技能。两张复制牌不能同手。'},
   scapegoat:{name:'替罪羊',camp:'god',night:'none',order:90,skill:'平票时的替代放逐及投票限制，按开局前约定执行。'}
 };
 const DUAL_PRESETS={
@@ -1296,6 +1332,12 @@ function roleEffect(role){
   if(['hunter','idiot','knight','gravekeeper','copy','scapegoat'].includes(role.id)||role.night==='first')return 'status';
   return 'target';
 }
+function nightActorSeats(game,id,key,previous){
+  const eligible=game.players.filter(p=>correctActor(game,p,id,key)).map(p=>p.seat);
+  if(!previous)return eligible;
+  const recorded=id==='wolves'?(previous.entered===false?[]:previous.correctActors||[]):actionRecords(game,previous,key).filter(r=>r.entered!==false).map(r=>r.seat);
+  return Array.from(new Set([...eligible,...recorded])).sort((a,b)=>a-b);
+}
 function startGame(game){
   game.started=true;
   if(game.mode==='confidence'&&game.phase===0){game.phase=1;game.maxPhase=Math.max(1,game.maxPhase)}
@@ -1304,11 +1346,20 @@ function startGame(game){
 }
 function firstNightIndex(game){return game.mode==='confidence'?2:0}
 function isHistory(game){return game.phase<game.maxPhase}
+function cardOrder(player,phase){
+  return player.cardOrders?.findLast(change=>change.phase<=phase)?.slots??player.cards.map((_,slot)=>slot);
+}
+function swapIdentityLayers(game,player){
+  if(game.mode!=='dual'||player.cards.length!==2)return;
+  const phase=game.maxPhase,slots=cardOrder(player,phase).slice().reverse();
+  player.cardOrders=(player.cardOrders||[]).filter(change=>change.phase!==phase);
+  player.cardOrders.push({phase,slots});
+}
 function playerStatus(game,player,ignoreAction,atPhase=game.phase){
   const events=game.events.filter(e=>e.seat===player.seat&&e.phase<=atPhase&&(!ignoreAction||e.actionKey!==ignoreAction));
   const lost=new Set(events.flatMap(e=>e.slots||[])),revealed=new Set(events.filter(e=>e.reason==='idiotFlip').map(e=>e.cardSlot));
-  const remaining=player.cards.map((_,i)=>i).filter(i=>!lost.has(i)),active=remaining.length?remaining[0]:-1;
-  return {lost,remaining,active,alive:remaining.length>0,revealed,canVote:!revealed.has(active)};
+  const order=cardOrder(player,atPhase),remaining=order.filter(i=>!lost.has(i)),active=remaining[0]??-1;
+  return {lost,order,remaining,active,alive:remaining.length>0,revealed,canVote:!revealed.has(active)};
 }
 function activeRole(game,player,ignoreAction){const s=playerStatus(game,player,ignoreAction);return s.alive?roleMap(game.config)[player.cards[s.active]]:null}
 function correctActor(game,player,actionId,ignoreAction){
@@ -1317,6 +1368,10 @@ function correctActor(game,player,actionId,ignoreAction){
   const roles=roleMap(game.config),active=player.cards[s.active];
   if(actionId==='wolves')return roles[active]?.camp==='wolf'||(game.mode==='dual'&&s.remaining.some(i=>player.cards[i]==='hiddenwolf'));
   return active===actionId;
+}
+function wolfActionSlot(game,player,key,phase=game.phase){
+  const s=playerStatus(game,player,key,phase),roles=roleMap(game.config);
+  return roles[player.cards[s.active]]?.camp==='wolf'?s.active:s.remaining.find(slot=>player.cards[slot]==='hiddenwolf');
 }
 function awakenedWolves(game){
   return new Set(Object.entries(game.actions).filter(([key,a])=>a.id==='wolves'&&Number(key.split(':')[0])<=game.phase).flatMap(([,a])=>a.correctActors||[]));
@@ -1333,7 +1388,7 @@ function seerResult(game,player){
   if(game.mode==='confidence')return role.name+(role.camp==='wolf'?(role.name==='狼人'?'':' · 狼人'):' · 好人');
   if(game.mode==='dual'){
     if(game.config.rules.seerCheck==='faction')return info.wolf?'狼人阵营':'好人阵营';
-    if(id==='hiddenwolf'||(info.doubleWolf&&s.active===0&&game.config.rules.king==='checkGood'))return '好人';
+    if(id==='hiddenwolf'||(info.doubleWolf&&s.active===s.order[0]&&game.config.rules.king==='checkGood'))return '好人';
   }
   return role.camp==='wolf'?'狼人':'好人';
 }
@@ -1354,15 +1409,26 @@ function potionStock(game,seat,slot,ignoreKey){
 }
 function eligibleShotSources(game){
   const roles=roleMap(game.config);
-  return game.events.filter(e=>e.phase===game.phase&&['wolf','vote'].includes(e.reason)&&e.slots.some(i=>game.players[e.seat-1].cards[i]==='hunter')&&!game.events.some(shot=>shot.sourceEventId===e.id)).map(e=>({eventId:e.id,seat:e.seat,name:roles.hunter?.name||'猎人'}));
+  return game.events.filter(e=>(e.phase===game.phase||(game.phase%2&&e.phase===game.phase-1&&e.reason==='wolf'))&&['wolf','vote'].includes(e.reason)&&e.slots.some(i=>game.players[e.seat-1].cards[i]==='hunter')&&!game.events.some(shot=>shot.sourceEventId===e.id)).map(e=>({eventId:e.id,seat:e.seat,name:roles.hunter?.name||'猎人'}));
 }
 function eligibleWhiteBlastSources(game){
   return game.events.filter(e=>e.phase===game.phase&&e.reason==='explode'&&e.slots.some(i=>game.players[e.seat-1].cards[i]==='whitewolfking')&&!game.events.some(child=>child.reason==='whiteblast'&&child.sourceEventId===e.id)).map(e=>({eventId:e.id,seat:e.seat}));
 }
+function eligibleDuelSources(game){
+  if(game.phase%2===0)return [];
+  return game.players.filter(p=>correctActor(game,p,'knight')&&!game.events.some(e=>e.reason==='duel'&&e.sourceSeat===p.seat&&e.sourceSlot===playerStatus(game,p).active));
+}
 function restorationPlan(game,seat,slot){
   const first=game.events.find(e=>e.seat===seat&&e.slots?.includes(slot));if(!first)return [];
-  const start=game.events.indexOf(first),ids=new Set(game.events.filter((e,i)=>i>=start&&e.seat===seat&&(e.slots?.length||e.reason==='idiotFlip')).map(e=>e.id));
-  let changed=true;while(changed){changed=false;for(let i=0;i<game.events.length;i++){const e=game.events[i];if(e.sourceEventId&&ids.has(e.sourceEventId)&&!ids.has(e.id)){ids.add(e.id);changed=true}if(ids.has(e.id))for(let j=i+1;j<game.events.length;j++){const later=game.events[j];if(later.seat===e.seat&&(later.slots?.length||later.reason==='idiotFlip')&&!ids.has(later.id)){ids.add(later.id);changed=true}}}}
+  const explicit=e=>e.reason==='other'&&e.cardSlot!==undefined;
+  const ids=new Set([first.id]);
+  for(const [i,e] of game.events.entries()){
+    if(e.sourceEventId&&ids.has(e.sourceEventId))ids.add(e.id);
+    if(!ids.has(e.id)||explicit(e))continue;
+    for(const later of game.events.slice(i+1)){
+      if(later.seat===e.seat&&!explicit(later)&&(later.slots?.length||later.reason==='idiotFlip'))ids.add(later.id);
+    }
+  }
   return game.events.filter(e=>ids.has(e.id));
 }
 function restoreCard(game,seat,slot){
@@ -1382,6 +1448,11 @@ function addDeath(game,seat,reason,extra={}){
   if(reason==='explode'&&game.mode==='confidence'&&!awakenedWolves(game).has(seat))throw new Error('只有已正确睁眼的狼人可以自爆');
   if(reason==='shot'&&!eligibleShotSources(game).some(s=>s.eventId===extra.sourceEventId))throw new Error('本阶段没有可开枪的猎人，毒杀、睁错眼和被枪带走均不可开枪');
   if(reason==='whiteblast'&&!eligibleWhiteBlastSources(game).some(e=>e.eventId===extra.sourceEventId))throw new Error('本阶段没有可带人的白狼王自爆记录');
+  if(reason==='duel'&&extra.sourceSeat){
+    const source=eligibleDuelSources(game).find(p=>p.seat===extra.sourceSeat);
+    if(!source)throw new Error('该骑士身份当前不能发起决斗');
+    extra={...extra,sourceSlot:playerStatus(game,source).active};
+  }
   if(reason==='finish'){
     const source=game.players.find(p=>p.seat===Number(extra.sourceSeat)),sourceStatus=source&&playerStatus(game,source);
     if(game.mode!=='dual'||game.config.rules.king!=='finish'||!sourceStatus?.alive||sourceStatus.remaining.length!==2||!handInfo(source.cards,roleMap(game.config)).doubleWolf||game.events.some(e=>e.reason==='finish'&&e.sourceSeat===source.seat))throw new Error('没有可使用完杀的金刚狼');
@@ -1396,7 +1467,9 @@ function addDeath(game,seat,reason,extra={}){
     const blocked=game.events.some(e=>e.seat===seat&&(game.config.rules.singleLoss==='round'?Math.floor(e.phase/2)===Math.floor(game.phase/2):e.phase===game.phase)&&e.slots?.length);
     if(blocked)throw new Error(game.config.rules.singleLoss==='round'?'本轮已损失一张身份牌':'本阶段已损失一张身份牌');
   }
-  event.slots=all?status.remaining.slice():[status.active];
+  const slot=extra.cardSlot??status.active;
+  if(!status.remaining.includes(slot))throw new Error('该身份已倒牌');
+  event.slots=all?status.remaining.slice():[slot];
   game.events.push(event);return event;
 }
 function undoDeath(game,id){
@@ -1407,24 +1480,26 @@ function undoDeath(game,id){
   if(game.events.some(e=>e.sourceEventId===id))throw new Error('请先撤销由这次出局触发的关联记录');
   game.events=game.events.filter(e=>e.id!==id);
 }
-function recordAction(game,id,draft){
+function recordAction(game,id,draft,{deferPenalties=false}={}){
   if(isHistory(game))throw new Error('历史行动仅供查看，请回到最新阶段记录');
   const key=game.phase+':'+id,roles=roleMap(game.config);
   const previous=game.actions[key];
-  const actors=game.mode==='confidence'?Array.from(new Set(draft.actors.map(Number))).filter(n=>game.players.some(p=>p.seat===n)):(previous?.correctActors||game.players.filter(p=>correctActor(game,p,id,key)).map(p=>p.seat));
+  const actors=game.mode==='confidence'?Array.from(new Set(draft.actors.map(Number))).filter(n=>game.players.some(p=>p.seat===n)):nightActorSeats(game,id,key,previous);
   const correctActors=game.mode==='confidence'?actors.filter(seat=>correctActor(game,game.players[seat-1],id,key)):actors.slice();
   const wrong=game.mode==='confidence'?actors.filter(seat=>!correctActors.includes(seat)&&playerStatus(game,game.players[seat-1],key).alive):[];
   const sleeping=id==='wolves'?sleepingWolves(game,actors,key):[];
   const firstConfirm=game.mode==='confidence'&&game.phase===0&&game.config.rules.firstGod==='confirm';
   const records=id==='wolves'?[]:correctActors.map(seat=>{
-    const player=game.players[seat-1],slot=previous?.records?.find(r=>r.seat===seat)?.slot??playerStatus(game,player,key).active;
-    const source=draft.records?.find(r=>Number(r.seat)===seat)||draft;
+    const player=game.players[seat-1],prior=previous&&actionRecords(game,previous,key).find(r=>r.seat===seat);
+    const slot=(prior?.entered!==false?prior?.slot:undefined)??playerStatus(game,player,key).active;
+    const source=draft.records?.find(r=>Number(r.seat)===seat)||(draft.records?{entered:false}:draft);
     const record={seat,slot,target:source.target?Number(source.target):'',potion:source.potion||'none',info:source.info||'',result:''};
+    if(source.entered!==undefined)record.entered=!!source.entered;
     const effect=roleEffect(roles[id]);
     if(effect==='text'){record.target='';record.potion='none';return record}
     if(firstConfirm||effect==='status'){record.target='';record.potion='none';return record}
-    const previousRecord=previous?.records?.find(r=>r.seat===seat);
-    if(record.target&&record.target!==Number(previousRecord?.target)&&!playerStatus(game,game.players[record.target-1],key).alive)throw new Error('请选择仍在场的行动目标');
+    const previousRecord=prior;
+    if(record.target&&record.target!==Number(previousRecord?.target)&&(!game.players[record.target-1]||!playerStatus(game,game.players[record.target-1],key).alive))throw new Error('请选择仍在场的行动目标');
     if(effect==='medicine'){
       if(record.potion!=='none'){
         if(!record.target)throw new Error(seat+' 号用药尚未选择目标');
@@ -1438,7 +1513,7 @@ function recordAction(game,id,draft){
     }else record.potion='none';
     if(id==='guard'&&record.target){
       const prevKey=(game.phase-2)+':'+id,prev=game.actions[prevKey];
-      if(prev&&actionRecords(game,prev,prevKey).some(r=>r.seat===seat&&Number(r.target)===record.target))throw new Error('守卫不能连续两晚守护同一人');
+      if(prev&&actionRecords(game,prev,prevKey).some(r=>r.seat===seat&&r.slot===slot&&Number(r.target)===record.target))throw new Error('同一张守卫身份不能连续两晚守护同一人');
     }
     if(effect==='inspect'&&record.target){
       if(id==='seer'&&record.target===seat)throw new Error('预言家不能查验自己');
@@ -1448,11 +1523,16 @@ function recordAction(game,id,draft){
   });
   let target=draft.target?Number(draft.target):'';
   if(id==='wolves'&&((game.mode==='confidence'&&game.phase===0)||!correctActors.length))target='';
-  if(target&&id==='wolves'&&target!==Number(previous?.target)&&!playerStatus(game,game.players[target-1],key).alive)throw new Error('刀口目标已出局');
+  if(target&&id==='wolves'&&target!==Number(previous?.target)&&(!game.players[target-1]||!playerStatus(game,game.players[target-1],key).alive))throw new Error('刀口目标已出局');
   const action={...clone(draft),recordedAt:previous?.recordedAt||Date.now(),id,phase:game.phase,actors,correctActors,records,target:id==='wolves'?target:records[0]?.target||'',potion:records[0]?.potion||'none',result:records[0]?.result||'',emptyKnife:id==='wolves'&&correctActors.length===0};
+  if(id==='wolves')action.actorSlots=Object.fromEntries(correctActors.map(seat=>[seat,previous?.actorSlots?.[seat]??wolfActionSlot(game,game.players[seat-1],key)]));
   game.events=game.events.filter(e=>e.actionKey!==key);
-  for(const seat of wrong)if(playerStatus(game,game.players[seat-1]).alive)addDeath(game,seat,'miswake',{actionKey:key,noLastWords:true});
-  for(const seat of sleeping)if(playerStatus(game,game.players[seat-1]).alive)addDeath(game,seat,'missedWake',{actionKey:key});
+  if(deferPenalties&&game.mode==='confidence')action.pendingWake={wrong,sleeping};
+  else{
+    delete action.pendingWake;
+    for(const seat of wrong)if(playerStatus(game,game.players[seat-1]).alive)addDeath(game,seat,'miswake',{actionKey:key,noLastWords:true});
+    for(const seat of sleeping)if(playerStatus(game,game.players[seat-1]).alive)addDeath(game,seat,'missedWake',{actionKey:key});
+  }
   game.actions[key]=action;return {action,wrong,sleeping};
 }
 
@@ -1462,10 +1542,45 @@ function getSteps(game){
   if(day){
     return [...(phase===1&&config.rules.sheriff&&mode!=='confidence'?[{id:'sheriff',name:'警长竞选',hint:'按开局桌规'}]:[]),{id:'debate',name:'发言与放逐',hint:mode==='confidence'&&phase===1?'两轮发言后进行放逐投票':'依次发言，随后进行放逐投票'},{id:'skills',name:'出局技能结算',hint:'核对开枪与翻牌资格'}];
   }
-  const steps=roles.filter(r=>r.night==='every'||(r.night==='first'&&first)).map(r=>({id:r.id,name:r.name+(r.night==='first'?'确认':''),hint:r.skill,order:r.order,action:r.night!=='first'||mode==='confidence'}));
+  const steps=roles.filter(r=>!['copy','knight'].includes(r.id)&&(r.night==='every'||(r.night==='first'&&first))).map(r=>({id:r.id,name:r.name,hint:r.skill,order:r.order,action:roleEffect(r)!=='status'||mode==='confidence'}));
   if(roles.some(r=>r.camp==='wolf'))steps.push({id:'wolves',name:'狼人',hint:'共同选择刀口',order:roles.find(r=>r.camp==='wolf'&&r.night==='team')?.order??30,action:true});
-  if(mode==='dual'&&first){steps.push({id:'gold',name:'金宝宝互认',hint:'两张有效身份均为平民',order:-10});steps.push({id:'order',name:'核对上下身份',hint:'按已锁定牌序核对',order:-20})}
+  if(mode==='dual'&&first)steps.push({id:'gold',name:'金宝宝互认',hint:'两张有效身份均为平民的玩家睁眼互认。',order:-10});
   return steps.sort((a,b)=>a.order-b.order);
+}
+
+function nightOutcome(game){
+  const simulation={...game,events:game.events.slice()},phase=game.phase;
+  const steps=getSteps(game),actions=steps.map(step=>game.actions[phase+':'+step.id]).filter(Boolean);
+  const notes=[];
+  const loseCard=(seat,reason,extra={})=>{
+    const player=game.players[seat-1];
+    if(!player||!playerStatus(simulation,player).alive||game.events.some(e=>e.phase===phase&&e.seat===seat&&e.reason===reason))return;
+    addDeath(simulation,seat,reason,extra);
+  };
+  for(const action of actions){
+    if(!action.pendingWake)continue;
+    const key=phase+':'+action.id;
+    for(const seat of action.pendingWake.wrong)loseCard(seat,'miswake',{actionKey:key,noLastWords:true});
+    for(const seat of action.pendingWake.sleeping)loseCard(seat,'missedWake',{actionKey:key});
+  }
+  const wakeLoss=new Set(simulation.events.filter(e=>e.phase===phase&&['miswake','missedWake'].includes(e.reason)).map(e=>e.seat));
+  const wolves=game.actions[phase+':wolves'];
+  const knife=wolves?.correctActors?.some(seat=>!wakeLoss.has(seat))?Number(wolves.target):0;
+  const records=action=>actionRecords(game,action,phase+':'+action.id).filter(record=>record.entered!==false&&!wakeLoss.has(record.seat));
+  const potions=actions.flatMap(records);
+  const guarded=actions.some(a=>a.id==='guard'&&records(a).some(r=>Number(r.target)===knife));
+  const saved=potions.some(r=>r.potion==='save'&&Number(r.target)===knife);
+  const poisoned=new Set(potions.filter(r=>r.potion==='poison'&&r.target).map(r=>Number(r.target)));
+  if(knife&&guarded&&saved)notes.push(knife+' 号同守同救，按桌规'+(game.config.rules.guardSave==='die'?'仍受狼刀':'免于狼刀')+'。');
+  else if(knife&&(guarded||saved))notes.push(knife+' 号'+(guarded?'被守护':'获解药')+'，免于狼刀。');
+  if(potions.some(r=>r.potion==='save'&&Number(r.target)!==knife))notes.push('有解药记录与当前刀口不一致，请核对。');
+  if(knife&&(!guarded&&!saved||guarded&&saved&&game.config.rules.guardSave==='die')){
+    const status=playerStatus(simulation,game.players[knife-1]);
+    if(!poisoned.has(knife)||status.remaining.length>1&&game.config.rules.singleLoss==='off')loseCard(knife,'wolf');
+  }
+  for(const seat of poisoned)loseCard(seat,'poison');
+  for(const a of actions.filter(a=>['dreamer','wolfbeauty'].includes(a.id)&&records(a).some(r=>r.target)))notes.push(roleMap(game.config)[a.id].name+'的牵连效果按本局桌规手动录入。');
+  return {events:simulation.events.slice(game.events.length),notes,players:game.players.map(p=>playerStatus(simulation,p))};
 }
 
 const STORE_KEY='boardgame-identity-dispenser-v2';
@@ -1511,7 +1626,7 @@ function load(){
   }catch{}
   return fresh;
 }
-let state=load(),roleDraft=null,actionDraft=null,actionContext=null,revealContext=null,deathContext=null,toastTimer=null,confirmTask=null,saveTimer=null;
+let state=load(),roleDraft=null,revealContext=null,deathContext=null,toastTimer=null,confirmTask=null,saveTimer=null;
 for(const [mode,c] of Object.entries(state.configs))c.rules={...makeConfig(mode).rules,...c.rules};
 if(state.game)state.game.config.rules={...makeConfig(state.game.mode).rules,...state.game.config.rules};
 if(!state.schema||state.schema<4){
@@ -1529,7 +1644,11 @@ if(state.schema!==5){
 }
 fixedDualRules(state.configs.dual);
 if(state.game?.mode==='dual')fixedDualRules(state.game.config);
-let saveState='saved',toastTask=null,sheetGuard=null,pendingGuard=null,sheetBack=null,roleBaseline='',actionBaseline='';
+for(const c of [...Object.values(state.configs),state.game?.config].filter(Boolean)){
+  const copy=c.roles.find(r=>r.id==='copy');
+  if(copy&&copy.name==='复刻牌')Object.assign(copy,ROLE_BANK.copy);
+}
+let saveState='saved',toastTask=null,sheetGuard=null,pendingGuard=null,sheetBack=null,roleBaseline='';
 let activeViewKey='',restoringView=false;
 const sheetPositions=new Map();
 function rememberSheet(){const key=$('sheet').dataset.positionKey;if(key)sheetPositions.set(key,$('sheet-content').querySelector('.sheet-body')?.scrollTop||0)}
@@ -1538,8 +1657,11 @@ function viewKey(){const g=state.game;return state.screen==='game'?[g?.createdAt
 function rememberView(){if(activeViewKey&&!restoringView)viewPositions[activeViewKey]=Math.round(window.scrollY)}
 function mountView(){
   if(!document.body.classList.contains('keyboard-open'))document.documentElement.style.setProperty('--dock-height',Math.ceil($('dock').getBoundingClientRect().height)+'px');
-  const key=viewKey(),top=viewPositions[key]||0;activeViewKey=key;restoringView=true;
-  requestAnimationFrame(()=>{window.scrollTo({top,behavior:'instant'});requestAnimationFrame(()=>restoringView=false)});
+  const key=viewKey(),top=viewPositions[key]||0;activeViewKey=key;
+  if(Math.abs(window.scrollY-top)>1){
+    restoringView=true;window.scrollTo({top,behavior:'instant'});
+    requestAnimationFrame(()=>restoringView=false);
+  }
   updateSaveStatus();enhanceMount();
 }
 function saveLabel(){return `<span class="save-label" data-save-indicator>${saveState==='pending'?'待保存':saveState==='error'?'保存失败':'已保存'}</span>`}
@@ -1622,7 +1744,6 @@ function renderSettings(c,mode){
   let html='';
   if(mode==='dual'){
     html+=ruleToggle('forbidWolfSeer','预言家不与狼牌同手');
-    html+=ruleSelect('order','上下身份顺序',[['player','玩家确认时选择'],['deal','按发牌顺序锁定']]);
     html+=ruleSelect('king','金刚狼额外规则',[['none','无额外技能'],['finish','完杀一次'],['checkGood','上牌查为好人']]);
     html+='<div class="brief">至少一位双民金宝宝 · 预言家查验顶层身份<br>好人清空全部狼牌获胜；狼人清空金宝宝获胜。</div>';
   }
@@ -1673,16 +1794,31 @@ function renderReveal(){
     body=`<div class="handoff-card"><p class="reveal-eyebrow">交给这位玩家</p><div class="handoff-number"><span>${num(c.recipient)}</span><small>号</small></div><div class="handoff-art" aria-hidden="true"></div></div>`;
     buttons=`<button class="primary" data-action="uncover">${g.mode==='confidence'?'查看 '+num(p.seat)+' 号底牌':'查看身份'}${icon('next')}</button>`;
   }else{
-    const canSwap=g.mode==='dual'&&g.config.rules.order==='player'&&!p.locked&&!p.original.includes('copy');
+    const dual=g.mode==='dual',status=playerStatus(g,p,null,g.maxPhase);
     const next=state.screen==='deal'?Array.from({length:g.players.length},(_,i)=>i+1).find(recipient=>{const target=revealTarget(g.mode,recipient,g.players.length);return target!==p.seat&&!g.players[target-1].shown}):null;
     body=`<div class="identity-owner">${g.mode==='confidence'?`<div class="seat-pair"><div><span>查看者</span><strong>${num(c.recipient)}<small>号</small></strong></div><i>→</i><div><span>底牌归属</span><strong>${num(p.seat)}<small>号</small></strong></div></div>`:`<div class="owner-sticker"><span>玩家</span><strong>${num(p.seat)}<small>号</small></strong></div>`}${g.mode!=='confidence'?`<div class="owner-context"><strong>${info.wolf?'狼人阵营':'好人阵营'}</strong>${info.gold?'<b>金宝宝</b>':info.doubleWolf?'<b>金刚狼</b>':''}</div>`:''}</div>
-<div class="identity-stack">${p.cards.map((id,i)=>{const r=roles[id],copy=p.original[i]==='copy';return `<article class="identity ${p.cards.length===1?'single':''} ${i===0?'upper':'lower'}"><div class="identity-strip"><small>${g.mode==='dual'?(i===0?'上身份':'下身份'):g.mode==='confidence'?num(p.seat)+' 号底牌':'你的身份'}${copy?' · 复刻':''}</small></div><div class="identity-title-row"><strong>${esc(r.name)}</strong>${roleArtwork(id,r.camp)}</div><details class="identity-skill" ${p.cards.length===1?'open':''}><summary>技能</summary><p>${esc(r.skill)}</p></details></article>`}).join('')}</div>
+<div class="identity-stack" ${dual?'aria-live="polite"':''}>${status.order.map((slot,i)=>{const id=p.cards[slot],r=roles[id],copy=p.original[slot]==='copy';return `<article class="identity ${dual?'dual-identity':'single'} ${i===0?'upper':'lower'} ${dual&&status.active===slot?'identity-active':''}" data-identity-slot="${slot}"><div class="identity-strip"><small>${dual?(i===0?'上身份':'下身份'):g.mode==='confidence'?num(p.seat)+' 号底牌':'你的身份'}</small>${copy?'<strong class="copy-label">复制</strong>':''}${dual?'<span class="identity-status">'+cardState(status,slot)+'</span>':''}</div><div class="identity-title-row"><strong>${esc(r.name)}</strong>${roleArtwork(id,r.camp)}</div><details class="identity-skill" ${p.cards.length===1?'open':''}><summary>技能</summary><p>${esc(r.skill)}</p></details></article>`}).join('')}</div>
     `;
-    buttons=`${canSwap?'<button class="secondary" data-action="swapCards">交换上下身份</button>':''}<button class="primary" data-action="confirmReveal" data-next="${next?'yes':'no'}">${next?'遮住，交给 '+num(next)+' 号':'已看完，收起'}${icon('next')}</button>`;
+    buttons=`${dual?'<button class="secondary" data-action="swapCards">交换上下层身份</button>':''}<button class="primary" data-action="confirmReveal" data-next="${next?'yes':'no'}">${next?'遮住，交给 '+num(next)+' 号':'已看完，收起'}${icon('next')}</button>`;
   }
   $('reveal').innerHTML=`<div class="reveal-inner"><div class="reveal-head"><span>身份展示</span><div class="reveal-tools">${c.phase!=='cover'?'<button class="mask-identity" data-action="coverReveal">遮住</button>':''}<button data-action="fullscreen" aria-label="全屏">${icon('full')}</button><button data-action="closeReveal" aria-label="关闭">×</button></div></div><div class="reveal-body ${c.phase==='cover'?'is-cover':'is-identity'}">${body}</div><div class="reveal-footer">${buttons}</div></div>`;
   if($('reveal').open)$('reveal').querySelector(c.phase==='cover'?'[data-action=uncover]':'[data-action=coverReveal]')?.focus({preventScroll:true});
   animateReveal(c.phase);
+}
+function cardState(status,slot){return status.lost.has(slot)?'倒牌':status.active===slot?'生效':'存活'}
+function updateRevealOrder(){
+  const g=state.game,p=g.players[revealContext.targetSeat-1],stack=$('reveal').querySelector('.identity-stack');
+  swapIdentityLayers(g,p);
+  const status=playerStatus(g,p,null,g.maxPhase);
+  status.order.forEach((slot,i)=>{
+    const card=stack.querySelector(`[data-identity-slot="${slot}"]`);
+    card.querySelector('.identity-strip small').textContent=i?'下身份':'上身份';
+    card.querySelector('.identity-status').textContent=cardState(status,slot);
+    card.classList.toggle('upper',i===0);card.classList.toggle('lower',i===1);
+    card.classList.toggle('identity-active',status.active===slot);
+    stack.append(card);
+  });
+  save();
 }
 function roleSeal(id,camp){
   const glyph={seer:'eye',witch:'potion',hunter:'crosshair',idiot:'spark',guard:'shield',villager:'person',wolf:'wolf',hiddenwolf:'wolf',wolfking:'wolf',whitewolfking:'wolf',wolfbeauty:'wolf',copy:'cards'}[id]||(camp==='wolf'?'wolf':camp==='civil'?'person':'spark');
@@ -1762,11 +1898,12 @@ function renderGame(){
   document.body.dataset.screen='game';document.body.dataset.period=day?'day':'night';document.body.dataset.gameTab=state.tab;
   $('view').classList.toggle('scene-first',!visitedScenes.has('game'));visitedScenes.add('game');
   $('view').innerHTML=`<section class="phase-banner ${day?'day':'night'}" aria-label="${phaseName(g.phase)}"><div class="phase-meta"><span>${MODE_NAMES[g.mode]}</span>${history?'<span class="history-stamp">历史阶段</span>':'<span class="live-stamp">进行中</span>'}</div><div class="phase-display"><h1 class="phase-title" aria-label="${phaseName(g.phase)}"><span class="phase-prefix">第</span><b>${String(Math.floor(g.phase/2)+1).padStart(2,'0')}</b><span class="period-sticker">${day?'天':'夜'}</span></h1><div class="alive-counter"><span>在场</span><strong>${String(alive).padStart(2,'0')}<small>/${String(g.players.length).padStart(2,'0')}</small></strong></div></div></section>
-  <nav class="tabs" style="--tab-index:${['flow','players','notes'].indexOf(state.tab)}" aria-label="游戏导航"><i class="tab-indicator" aria-hidden="true"></i>${[['flow','流程'],['players','玩家'],['notes','笔记']].map(([id,name])=>`<button class="${state.tab===id?'active':''}" data-action="gameTab" data-value="${id}" aria-pressed="${state.tab===id}">${name}</button>`).join('')}</nav><div id="game-pane">${state.tab==='flow'?flowMarkup():state.tab==='players'?playersMarkup():notesMarkup()}</div>`;
+  <nav class="tabs" style="--tab-index:${['flow','players','notes'].indexOf(state.tab)}" aria-label="游戏导航"><i class="tab-indicator" aria-hidden="true"></i>${[['flow','流程'],['players','玩家'],['notes','笔记']].map(([id,name])=>`<button class="${state.tab===id?'active':''}" data-action="gameTab" data-value="${id}" aria-pressed="${state.tab===id}">${name}</button>`).join('')}</nav><div id="game-pane">${state.tab==='flow'?flowMarkup():state.tab==='players'?`${!history&&g.manualNight===g.phase?'<div class="record-bar"><h2>手动结算</h2><button class="text-action" data-action="death">按原因录入</button></div>':''}${playersMarkup()}`:notesMarkup()}</div>`;
   const action=history?'latestPhase':'advance';
   $('dock').innerHTML=`${history?'<div class="dock-hint">历史阶段 · 行动仅供查看</div>':''}<div class="button-row host-actions">${!history?`<button class="secondary" data-action="gameTab" data-value="players">玩家状态</button>`:''}<button class="primary" data-action="${action}">${history?'回到最新阶段':'进入'+phaseName(g.phase+1)}${icon('next')}</button></div>`;
   if(state.tab==='notes')$('dock').innerHTML=`<div class="note-dock-context">${phaseName(g.phase)}</div><button class="primary" data-action="editPhaseNote" data-phase="${g.phase}">写笔记 ${icon('add')}</button>`;
   if(state.tab==='players')$('dock').innerHTML='';
+  if(!history&&g.manualNight===g.phase&&state.tab!=='notes')$('dock').innerHTML='<div class="button-row"><button class="secondary" data-action="reviewNight">重看结算</button><button class="primary" data-action="finishManualNight">完成手动录入，天亮</button></div>';
   recentStep=null;mountView();
 }
 
@@ -1790,21 +1927,129 @@ function eventMarkup(e){
 }
 
 function flowMarkup(){
-  const g=state.game,note=phaseNote(),steps=getSteps(g),events=g.events.filter(e=>e.phase===g.phase),done=steps.filter(s=>isDone(s.id)).length,firstPending=steps.find(s=>!isDone(s.id))?.id;
-  return `<section class="flow-section">${g.mode==='confidence'&&g.phase===0?'<div class="hint-band">首夜无刀 · 正确睁眼才可使用技能</div>':''}${g.mode==='confidence'&&g.phase%2&&g.phase>1?'<button class="secondary announcement-button" data-action="announce">公布昨夜出局名单</button>':''}<div class="section-head flow-heading"><h2>${g.phase%2?'白天流程':'夜晚行动'}</h2><span class="flow-progress" aria-label="已完成 ${done} 项，共 ${steps.length} 项"><b>${done}</b> / ${steps.length}</span></div><div class="flow-meter" aria-hidden="true"><i style="width:${steps.length?done/steps.length*100:0}%"></i></div><div class="flow-list">${steps.map((step,index)=>`<div class="flow-row ${isDone(step.id)?'complete':''} ${step.id===firstPending?'current':''} ${recentStep===step.id?'just-recorded':''}"><button class="check-button ${isDone(step.id)?'done':''}" data-action="checkStep" data-id="${step.id}" aria-label="${isDone(step.id)?'取消':'标记'}${esc(step.name)}完成" ${isHistory(g)?'disabled':''}><span>${isDone(step.id)?'✓':String(index+1).padStart(2,'0')}</span></button><button class="flow-open" data-action="openStep" data-id="${step.id}"><span><span class="flow-name">${esc(step.name)}</span><span class="flow-note">${esc(actionSummary(step))}</span></span><span class="chevron">${icon('next')}</span></button></div>`).join('')}</div></section>
-  <div class="record-bar"><h2>${g.mode==='dual'?'倒牌':'出局'}记录</h2></div><div class="event-list">${events.length?events.map(eventMarkup).join(''):'<p class="empty">暂无记录</p>'}</div>
+  const g=state.game,note=phaseNote(),steps=getSteps(g),events=g.events.filter(e=>e.phase===g.phase),day=g.phase%2===1,done=steps.filter(s=>isDone(s.id)).length,firstPending=steps.find(s=>!isDone(s.id))?.id;
+  const dayFlow=`${g.phase>firstNightIndex(g)?'<button class="secondary announcement-button" data-action="announce">公布昨夜出局名单</button>':''}<div class="section-head flow-heading"><h2>白天流程</h2><span class="flow-progress"><b>${done}</b> / ${steps.length}</span></div><div class="flow-meter" aria-hidden="true"><i style="width:${done/steps.length*100}%"></i></div><div class="flow-list">${steps.map((step,index)=>`<div class="flow-row ${isDone(step.id)?'complete':''} ${step.id===firstPending?'current':''} ${recentStep===step.id?'just-recorded':''}"><button class="check-button ${isDone(step.id)?'done':''}" data-action="checkStep" data-id="${step.id}" aria-label="${isDone(step.id)?'取消':'标记'}${esc(step.name)}完成" ${isHistory(g)?'disabled':''}><span>${isDone(step.id)?'✓':String(index+1).padStart(2,'0')}</span></button><button class="flow-open" data-action="openStep" data-id="${step.id}"><span><span class="flow-name">${esc(step.name)}</span><span class="flow-note">${esc(actionSummary(step))}</span></span><span class="chevron">${icon('next')}</span></button></div>`).join('')}</div>`;
+  const shots=day&&!isHistory(g)?eligibleShotSources(g):[];
+  return `<section class="flow-section">${day?dayFlow:`<div class="section-head flow-heading"><h2>夜晚行动</h2>${saveLabel()}</div><div class="night-list">${steps.map(nightActionMarkup).join('')}</div>`}</section>
+  ${shots.length?`<p class="result dawn-shot">${shots.map(s=>s.seat+' 号').join('、')}猎人可开枪</p>`:''}<div class="record-bar"><h2>${g.mode==='dual'?'倒牌':'出局'}记录</h2>${isHistory(g)?'':'<button class="text-action" data-action="death">手动录入</button>'}</div><div class="event-list">${events.length?events.map(eventMarkup).join(''):'<p class="empty">暂无记录</p>'}</div>
   <label class="field phase-note-field"><span>${g.phase%2?'白天笔记':'夜晚笔记'}${saveLabel()}</span><textarea data-phase-note placeholder="输入本阶段的信息">${esc(note.text)}</textarea></label>`;
+}
+
+function nightSelect(id,seat,field,label,value,options){
+  return `<label class="night-input"><span>${esc(label)}</span><select data-night-field="${field}" data-id="${esc(id)}" data-seat="${seat||''}" ${isHistory(state.game)?'disabled':''}>${options.map(([option,name,disabled])=>`<option value="${esc(option)}" ${String(value)===String(option)?'selected':''} ${disabled?'disabled':''}>${esc(name)}</option>`).join('')}</select></label>`;
+}
+function nightActionMarkup(step){
+  const g=state.game,{id}=step,key=g.phase+':'+id,action=g.actions[key],role=roleMap(g.config)[id],team=id==='wolves',effect=team?'team':role&&roleEffect(role),confidence=g.mode==='confidence',firstOnly=confidence&&g.phase===0&&(team||g.config.rules.firstGod==='confirm');
+  const actors=confidence&&step.action?action?.correctActors||[]:stepActors(id);
+  const participants=(!confidence&&actors.length?actors.map(seat=>seat+' 号').join('、')+' · ':'')+step.hint;
+  const saved=action?actionRecords(g,action,key):[];
+  const targets=(previous,denied=()=>false)=>g.players.filter(p=>playerStatus(g,p,key).alive||p.seat===Number(previous)).map(p=>[p.seat,p.seat+' 号',denied(p)]);
+  let fields='';
+  if(confidence&&step.action){
+    const awake=action?.actors||[],wrong=awake.filter(seat=>!actors.includes(seat));
+    fields=`<fieldset class="night-wake"><legend>实际睁眼者</legend><div class="night-wake-buttons">${g.players.filter(p=>playerStatus(g,p,key).alive||awake.includes(p.seat)).map(p=>`<button class="actor ${awake.includes(p.seat)?'selected':''} ${wrong.includes(p.seat)?'wrong':''}" data-action="nightWake" data-id="${esc(id)}" data-seat="${p.seat}" aria-label="${p.seat} 号睁眼" aria-pressed="${awake.includes(p.seat)}" ${isHistory(g)?'disabled':''}>${p.seat}</button>`).join('')}<button class="actor ${action&&!awake.length?'selected':''}" data-action="nightWake" data-id="${esc(id)}" aria-pressed="${!!action&&!awake.length}" ${isHistory(g)?'disabled':''}>无人睁眼</button></div></fieldset>`;
+    if(wrong.length)fields+=`<p class="night-hint">${wrong.map(seat=>seat+' 号').join('、')}睁眼身份不符，天亮时核对。</p>`;
+  }
+  if(step.action&&actors.length&&!firstOnly){
+    if(team)fields+=nightSelect(id,null,'knife','狼刀目标',action?.target||(action?.entered??!!action?'skip':''),[['','未记录'],['skip','空刀'],...targets(action?.target)]);
+    else if(effect!=='status')fields+=actors.map(seat=>{
+      const p=g.players[seat-1],record=saved.find(r=>r.seat===seat),slot=(record?.entered!==false?record?.slot:undefined)??playerStatus(g,p,key).active;
+      const label=seat+' 号 · ';
+      if(effect==='text')return `<label class="night-input"><span>${esc(label+(role.recordLabel||'行动记录'))}</span><textarea rows="2" data-night-field="info" data-id="${esc(id)}" data-seat="${seat}" ${isHistory(g)?'disabled':''}>${esc(record?.info)}</textarea></label>`;
+      if(effect==='medicine'){
+        const stock=potionStock(g,seat,slot,key),knife=Number(g.actions[g.phase+':wolves']?.target),canSave=knife&&(knife!==seat||g.config.rules.witchSelf==='always'||g.config.rules.witchSelf==='first'&&g.phase===firstNightIndex(g));
+        const value=record?.potion&&record.potion!=='none'?record.potion+':'+record.target:record&&(record.entered??true)?'skip':'';
+        const options=[['','未记录'],['skip','不用药']];
+        if(canSave&&stock.save)options.push(['save:'+knife,'解药救 '+knife+' 号']);
+        if(value.startsWith('save:')&&!options.some(([key])=>key===value))options.push([value,'解药救 '+record.target+' 号（原记录）']);
+        if(stock.poison)options.push(...targets(record?.target).map(([target,name])=>['poison:'+target,'毒药给 '+name]));
+        return nightSelect(id,seat,'potion',label+'用药',value,options)+`<p class="night-hint potion-stock">解药${stock.save&&record?.potion!=='save'?'可用':'已用'} · 毒药${stock.poison&&record?.potion!=='poison'?'可用':'已用'}</p>`;
+      }
+      const value=record?.target||(record&&(record.entered??true)?'skip':''),inspect=effect==='inspect';
+      return nightSelect(id,seat,'target',label+(inspect?'查验目标':id==='guard'?'守护目标':'行动目标'),value,[['','未记录'],['skip',id==='guard'?'空守':'跳过'],...targets(record?.target,p=>inspect&&p.seat===seat)])+(record?.result?`<p class="night-result" role="status">${record.target} 号 · ${esc(record.result)}</p>`:'');
+    }).join('');
+  }
+  if(step.action&&!confidence&&!actors.length)fields='<p class="night-hint">本环节无行动者。</p>';
+  return `<section class="night-step ${fields?'':'night-prompt'}" id="night-${esc(id)}"><h3 tabindex="-1">${esc(step.name)}</h3><p>${esc(participants)}</p>${fields}</section>`;
+}
+function recordNightInput(control){
+  const g=state.game,{id,seat,nightField:field}=control.dataset,key=g.phase+':'+id,previous=g.actions[key];
+  if(isHistory(g)||g.phase%2)return;
+  const draft=previous?{...clone(previous),records:clone(actionRecords(g,previous,key))}:{actors:[],records:[],target:'',info:'',entered:false};
+  const value=control.value,actor=Number(seat);
+  if(control.dataset.action==='nightWake'){
+    draft.actors=actor?(draft.actors.includes(actor)?draft.actors.filter(n=>n!==actor):draft.actors.concat(actor)):[];
+    if(!draft.actors.length){draft.target='';draft.entered=false}
+  }else if(field==='knife'){
+    draft.target=Number(value)||'';draft.entered=!!value;
+  }else{
+    const record=draft.records.find(r=>r.seat===actor)||{seat:actor,target:'',potion:'none',info:''};
+    if(!draft.records.includes(record))draft.records.push(record);
+    record.entered=!!value.trim();
+    if(field==='potion'){
+      const [potion,target]=value.split(':');record.potion=target?potion:'none';record.target=target||'';
+    }else if(field==='target')record.target=Number(value)||'';
+    else record.info=value;
+  }
+  try{recordAction(g,id,draft,{deferPenalties:true});save()}
+  catch(error){toast(error.message)}
+  if(field==='info')return;
+  for(const step of getSteps(g)){
+    if(step.id!==id&&!(id==='wolves'&&roleMap(g.config)[step.id]&&roleEffect(roleMap(g.config)[step.id])==='medicine'))continue;
+    const panel=$('night-'+step.id);
+    if(!panel)continue;
+    const focused=panel.contains(document.activeElement),scroll=window.scrollY;
+    panel.outerHTML=nightActionMarkup(step);
+    if(focused){
+      const match=Array.from($('night-'+step.id).querySelectorAll('[data-id]')).find(el=>el.dataset.seat===seat&&el.dataset.nightField===field&&el.dataset.action===control.dataset.action);
+      match?.focus({preventScroll:true});
+    }
+    if(Math.abs(window.scrollY-scroll)>1)window.scrollTo({top:scroll,behavior:'instant'});
+  }
 }
 
 function playersMarkup(){
   const g=state.game,roles=roleMap(g.config),dual=g.mode==='dual',alive=g.players.filter(p=>playerStatus(g,p).alive).length;
   if(!['all','alive','dead'].includes(state.filter)){state.playerRole=state.filter;state.filter='all'}
   const filter=state.filter||'all',role=roles[state.playerRole]?state.playerRole:'all';
-  const shown=g.players.filter(p=>(filter==='all'||(filter==='alive'?playerStatus(g,p).alive:!playerStatus(g,p).alive))&&(role==='all'||p.cards.includes(role)));
+  const shown=g.players.filter(p=>(filter==='all'||(filter==='alive'?playerStatus(g,p).alive:!playerStatus(g,p).alive))&&(role==='all'||(role==='copy'?p.original:p.cards).includes(role)));
   return `<div class="roster-summary"><span>${g.started?phaseName(g.phase):MODE_NAMES[g.mode]+' · '+g.players.length+' 人'}</span><span>在场 <b>${alive}</b> · 出局 <b>${g.players.length-alive}</b>${allocationEditable()?'<button class="text-action" data-action="editAllocation">调配</button>':''}</span></div><div class="roster-filters"><div class="roster-status" aria-label="玩家状态">${[['all','全部'],['alive','在场'],['dead','出局']].map(([id,name])=>`<button class="${filter===id?'active':''}" data-action="playerFilter" data-value="${id}" aria-pressed="${filter===id}">${name}</button>`).join('')}</div><select data-player-role aria-label="玩家身份筛选"><option value="all">全部身份</option>${g.config.roles.filter(r=>r.count).map(r=>`<option value="${r.id}" ${role===r.id?'selected':''}>${esc(r.name)}</option>`).join('')}</select></div><div class="seat-grid roster-grid ${dual?'dual-roster':''}">${shown.map(p=>{
     const st=playerStatus(g,p),info=handInfo(p.cards,roles),tag=info.gold?'金宝宝':info.doubleWolf?'金刚狼':!st.alive?'出局':!st.canVote?'禁票':'';
+    if(dual)return `<article class="dual-player-row"><button class="dual-player-seat" data-action="player" data-seat="${p.seat}" aria-label="打开 ${p.seat} 号玩家详情"><strong>${String(p.seat).padStart(2,'0')}</strong>${tag?`<small>${tag}</small>`:''}</button>${st.order.map((slot,i)=>dualRosterCard(g,p,st,slot,i,roles)).join('')}</article>`;
     return `<button class="seat roster-seat ${st.alive?'':'dead'} ${st.active===1?'second-card':''}" data-action="player" data-seat="${p.seat}" aria-label="${p.seat}号，${p.cards.map((id,i)=>(dual?(i?'下身份':'上身份'):'')+roles[id].name+(st.lost.has(i)?'已倒牌':'')).join('，')}，${st.alive?'在场':'已出局'}"><span class="roster-seat-head"><span class="seat-number">${String(p.seat).padStart(2,'0')}</span>${tag?`<span class="roster-tag ${!st.alive?'out':''}">${tag}</span>`:''}</span>${dual?`<span class="roster-camp">${info.wolf?'狼人阵营':'好人阵营'}</span>`:''}<span class="roster-watermark" aria-hidden="true">${roleSeal(p.cards[st.active]||p.cards[0],roles[p.cards[st.active]||p.cards[0]].camp)}</span><span class="roster-hand">${p.cards.map((id,i)=>`<span class="roster-role ${st.lost.has(i)?'is-lost':st.active===i?'is-active':''}">${dual?`<small>${i?'下':'上'}</small>`:''}<strong>${esc(roles[id].name)}</strong>${st.lost.has(i)?'<i aria-hidden="true">×</i>':dual&&st.active===i?'<i class="roster-active" aria-label="生效中"></i>':''}</span>`).join('')}</span></button>`;
   }).join('')}</div>${!shown.length?'<div class="roster-empty"><p>没有符合条件的玩家</p><button class="text-action" data-action="resetPlayerFilter">清除筛选</button></div>':''}`;
+}
+function abilityHistory(g,p,slot){
+  const role=roleMap(g.config)[p.cards[slot]],items=[];
+  for(const [key,a] of Object.entries(g.actions)){
+    const phase=Number(key.split(':')[0]);if(phase>g.phase)continue;
+    if(a.id==='wolves'){
+      if(!a.correctActors?.includes(p.seat)||(a.actorSlots?.[p.seat]??wolfActionSlot(g,p,key,phase))!==slot||a.entered===false)continue;
+      items.push({phase,text:a.target?'狼刀 '+a.target+' 号':'空刀'});
+      continue;
+    }
+    for(const r of actionRecords(g,a,key)){
+      if(r.seat!==p.seat||r.slot!==slot||r.entered===false)continue;
+      const effect=roleEffect(role),target=r.target?r.target+' 号':'';
+      if(effect==='status')continue;
+      const text=r.potion==='save'?'解药救 '+target:r.potion==='poison'?'毒药给 '+target:effect==='medicine'?'未用药':effect==='inspect'&&target?'查 '+target+(r.result?' · '+r.result:''):a.id==='guard'?(target?'守 '+target:'空守'):target?'目标 '+target:'';
+      items.push({phase,text:[text,r.info].filter(Boolean).join(' · ')||'跳过'});
+    }
+  }
+  for(const e of g.events.filter(e=>e.phase<=g.phase)){
+    if(e.reason==='idiotFlip'&&e.seat===p.seat&&e.cardSlot===slot)items.push({phase:e.phase,text:'翻牌留场'});
+    if(e.sourceSeat===p.seat&&e.reason==='duel'&&e.sourceSlot===slot)items.push({phase:e.phase,text:'决斗 · '+e.seat+' 号倒牌'});
+    if(e.sourceSeat===p.seat&&e.reason==='finish'&&role.camp==='wolf')items.push({phase:e.phase,text:'完杀 '+e.seat+' 号'});
+    if(e.sourceEventId&&['shot','whiteblast'].includes(e.reason)&&g.events.some(source=>source.id===e.sourceEventId&&source.seat===p.seat&&source.slots.includes(slot)))items.push({phase:e.phase,text:(e.reason==='shot'?'开枪 ':'自爆带走 ')+e.seat+' 号'});
+  }
+  return items.sort((a,b)=>b.phase-a.phase);
+}
+function dualRosterCard(g,p,status,slot,index,roles){
+  const role=roles[p.cards[slot]],lost=status.lost.has(slot),active=status.active===slot,label=index?'下':'上',copy=p.original[slot]==='copy';
+  const uses=abilityHistory(g,p,slot),stock=roleEffect(role)==='medicine'?potionStock(g,p.seat,slot):null;
+  const hint=stock?`${stock.save?'解药可用':'解药已用'} · ${stock.poison?'毒药可用':'毒药已用'}`:uses[0]?phaseName(uses[0].phase)+' '+uses[0].text:p.cards[slot]==='villager'?'无主动技能':'暂无技能记录';
+  const control=!g.started||isHistory(g)?`<span class="dual-card-state">${cardState(status,slot)}</span>`:`<button class="dual-card-state" data-action="quickCardStatus" data-seat="${p.seat}" data-slot="${slot}" role="switch" aria-label="${p.seat} 号${label}身份 ${esc(role.name)}存活" aria-checked="${!lost}">${lost?'倒牌':'存活'}</button>`;
+  return `<div class="dual-card-cell ${active?'is-active':''} ${lost?'is-lost':''}"><div class="dual-card-role"><span>${label}</span><strong>${esc(role.name)}</strong>${copy?'<span class="copy-label">复制</span>':''}</div>${control}<p>${esc(hint)}</p>${stock&&uses[0]?`<p>${esc(phaseName(uses[0].phase)+' '+uses[0].text)}</p>`:''}</div>`;
 }
 function actionLines(g,a,key,filter={}){
   const roles=roleMap(g.config),seatText=seats=>seats.map(n=>n+' 号').join('、'),lines=[];
@@ -1812,11 +2057,12 @@ function actionLines(g,a,key,filter={}){
   if(a.id==='wolves'){
     if(filter.role&&roles[filter.role]?.camp!=='wolf')return [];
     if(filter.seat&&!a.actors.includes(filter.seat)&&Number(a.target)!==filter.seat)return [];
-    const action=a.phase===0&&g.mode==='confidence'?'首夜无刀':a.emptyKnife?'空刀':a.target?'刀口 → '+a.target+' 号':'空刀';
+    const action=a.phase===0&&g.mode==='confidence'?'首夜无刀':a.emptyKnife?'空刀':a.target?'刀口 → '+a.target+' 号':a.entered===false?'刀口未记录':'空刀';
     lines.push({title:'狼人 · '+action,detail:seatText(a.actors)+(g.mode==='confidence'?' 睁眼':' 行动'),kind:'action'});
   }else{
     if(filter.role&&filter.role!==a.id)return [];
     for(const r of records){
+      if(r.entered===false)continue;
       if(filter.seat&&r.seat!==filter.seat&&Number(r.target)!==filter.seat)continue;
       const effect=roleEffect(role),verb=r.potion==='save'?'解药':r.potion==='poison'?'毒药':effect==='inspect'?'查验':effect==='medicine'?'未用药':effect==='status'?'确认':'行动';
       const label=(role?.name||'身份')+' · '+r.seat+' 号 '+verb+(r.target?' → '+r.target+' 号':'')+(r.result?' · '+r.result:'');
@@ -1891,7 +2137,6 @@ function allocationEditable(){const g=state.game;return !g.events.length&&!Objec
 let allocationDraft=null,allocationSelection=null,allocationChanges=[];
 function allocationErrors(){
   const g=state.game,roles=roleMap(g.config),hands=allocationDraft.map(p=>p.original);
-  if(g.mode==='dual'&&hands.some(h=>h[0]==='copy'))return ['复刻牌须放在下身份'];
   if(g.mode==='dual'&&!validHands(hands,roles,g.config.rules))return [g.config.rules.forbidWolfSeer&&hands.some(h=>{const i=handInfo(h,roles);return i.wolf&&i.seer})?'预言家不能与狼牌同手':'至少保留一位双民金宝宝'];
   return [];
 }
@@ -1901,8 +2146,8 @@ function editAllocation(){
 }
 function renderAllocation(){
   const g=state.game,roles=roleMap(g.config),error=allocationErrors()[0],s=allocationSelection,selected=s?allocationDraft[s.seat-1]:null;
-  const hint=s?`${s.seat} 号${g.mode==='dual'?(s.slot?'下身份':'上身份'):''} · ${roles[selected.original[s.slot]].name}`:allocationChanges.at(-1)?.label||'点两张牌交换位置';
-  openSheet('调整身份',`<div class="allocation-table"><div class="allocation-columns"><span>号码</span><span>${g.mode==='dual'?'上身份':'身份'}</span>${g.mode==='dual'?'<span>下身份</span>':''}</div>${allocationDraft.map(p=>`<div class="allocation-row"><strong>${String(p.seat).padStart(2,'0')}</strong>${p.original.map((id,slot)=>{const changed=id!==g.players[p.seat-1].original[slot];return `<button class="allocation-card ${s?.seat===p.seat&&s?.slot===slot?'selected':''} ${changed?'modified':''}" data-action="allocationCard" data-seat="${p.seat}" data-slot="${slot}" aria-label="${p.seat}号${g.mode==='dual'?(slot?'下身份':'上身份'):''} ${esc(roles[id].name)}${changed?'，已调整':''}" aria-pressed="${s?.seat===p.seat&&s?.slot===slot}">${esc(roles[id].name)}${changed?'<i aria-hidden="true"></i>':''}</button>`}).join('')}</div>`).join('')}</div>`,`${error?`<p class="allocation-error" role="alert">${esc(error)}</p>`:''}<div class="allocation-selection" role="status"><span>${s?'<small>已选</small> ':''}${esc(hint)}</span>${s?'<button class="text-action" data-action="allocationClear">取消选择</button>':''}</div><div class="allocation-tools"><button class="text-action" data-action="allocationUndo" ${allocationChanges.length?'':'disabled'}>撤销上一步</button><button class="text-action" data-action="allocationReset" ${allocationChanges.length?'':'disabled'}>重置调配</button></div><div class="button-row"><button class="secondary" data-action="cancelAllocation">取消</button><button class="primary" data-action="saveAllocation" ${error?'disabled':''}>保存调配</button></div>`);
+  const hint=s?`${s.seat} 号${g.mode==='dual'?(cardOrder(selected,g.maxPhase).indexOf(s.slot)?'下身份':'上身份'):''} · ${roles[selected.original[s.slot]].name}`:allocationChanges.at(-1)?.label||'点两张牌交换位置';
+  openSheet('调整身份',`<div class="allocation-table"><div class="allocation-columns"><span>号码</span><span>${g.mode==='dual'?'上身份':'身份'}</span>${g.mode==='dual'?'<span>下身份</span>':''}</div>${allocationDraft.map(p=>`<div class="allocation-row"><strong>${String(p.seat).padStart(2,'0')}</strong>${cardOrder(p,g.maxPhase).map((slot,index)=>{const id=p.original[slot],changed=id!==g.players[p.seat-1].original[slot];return `<button class="allocation-card ${s?.seat===p.seat&&s?.slot===slot?'selected':''} ${changed?'modified':''}" data-action="allocationCard" data-seat="${p.seat}" data-slot="${slot}" aria-label="${p.seat}号${g.mode==='dual'?(index?'下身份':'上身份'):''} ${esc(roles[id].name)}${changed?'，已调整':''}" aria-pressed="${s?.seat===p.seat&&s?.slot===slot}">${esc(roles[id].name)}${changed?'<i aria-hidden="true"></i>':''}</button>`}).join('')}</div>`).join('')}</div>`,`${error?`<p class="allocation-error" role="alert">${esc(error)}</p>`:''}<div class="allocation-selection" role="status"><span>${s?'<small>已选</small> ':''}${esc(hint)}</span>${s?'<button class="text-action" data-action="allocationClear">取消选择</button>':''}</div><div class="allocation-tools"><button class="text-action" data-action="allocationUndo" ${allocationChanges.length?'':'disabled'}>撤销上一步</button><button class="text-action" data-action="allocationReset" ${allocationChanges.length?'':'disabled'}>重置调配</button></div><div class="button-row"><button class="secondary" data-action="cancelAllocation">取消</button><button class="primary" data-action="saveAllocation" ${error?'disabled':''}>保存调配</button></div>`);
   protectSheet(()=>allocationDraft.some((p,i)=>JSON.stringify(p.original)!==JSON.stringify(g.players[i].original)),renderAllocation);offerSheetBack(()=>{closeSheet();render()},'返回');
 }
 
@@ -1913,13 +2158,13 @@ function selectAllocationCard(seat,slot){
   const before=clone(allocationDraft),p=allocationDraft[a.seat-1],q=allocationDraft[b.seat-1];
   [p.original[a.slot],q.original[b.slot]]=[q.original[b.slot],p.original[a.slot]];
   p.cards=effectiveHand(p.original);q.cards=effectiveHand(q.original);
-  allocationChanges.push({before,label:a.seat+' 号'+(a.slot?'下牌':'上牌')+' ↔ '+b.seat+' 号'+(b.slot?'下牌':'上牌')});renderAllocation();
+  allocationChanges.push({before,label:a.seat+' 号'+(cardOrder(p,state.game.maxPhase).indexOf(a.slot)?'下牌':'上牌')+' ↔ '+b.seat+' 号'+(cardOrder(q,state.game.maxPhase).indexOf(b.slot)?'下牌':'上牌')});renderAllocation();
 }
 function saveAllocation(){
   if(!allocationEditable())return;
   const errors=allocationErrors();if(errors.length)return toast(errors[0]);
   const g=state.game;let changed=0;
-  for(const p of g.players){const d=allocationDraft[p.seat-1];if(JSON.stringify(p.original)!==JSON.stringify(d.original)){p.original=d.original.slice();p.cards=effectiveHand(p.original);p.shown=false;p.locked=g.started||g.config.rules.order==='deal';changed++}}
+  for(const p of g.players){const d=allocationDraft[p.seat-1];if(JSON.stringify(p.original)!==JSON.stringify(d.original)){p.original=d.original.slice();p.cards=effectiveHand(p.original);p.shown=false;p.locked=g.started;changed++}}
   save();closeSheet();render();toast(changed?'已调整 '+changed+' 位玩家，请重新核对身份':'身份未改变');
 }
 
@@ -1931,8 +2176,8 @@ function openPlayer(seat){
 }
 function renderPlayer(){
   const g=state.game,seat=playerNoteDraft.seat,p=g.players[seat-1],roles=roleMap(g.config),s=playerStatus(g,p),info=handInfo(p.cards,roles);
-  const cardLabel=i=>g.mode==='dual'?(i?'下身份':'上身份'):'身份';
-  openSheet(String(seat).padStart(2,'0')+' 号',`<div class="player-pager"><button data-action="adjacentPlayer" data-seat="${seat-1}" aria-label="上一位玩家" ${seat===1?'disabled':''}>${icon('back')}</button><div class="camp-summary"><strong>${info.wolf?'狼人阵营':'好人阵营'}</strong>${info.gold?'<b>金宝宝</b>':info.doubleWolf?'<b>金刚狼</b>':''}</div><button data-action="adjacentPlayer" data-seat="${seat+1}" aria-label="下一位玩家" ${seat===g.players.length?'disabled':''}>${icon('next')}</button></div><div class="player-hand-detail">${p.cards.map((id,i)=>{const lost=s.lost.has(i),enabled=g.started&&!isHistory(g)&&(lost||s.active===i);return `<div class="mini-role ${lost?'lost':s.active===i?'active':''}" data-player-card="${i}"><div><strong>${esc(roles[id].name)}${p.original[i]==='copy'?' · 复刻':''}</strong><small>${cardLabel(i)}${!lost&&g.mode==='dual'?(s.active===i?' · 生效':id==='hiddenwolf'?' · 随狼睁眼':' · 备用'):''}</small></div><button class="status-switch ${lost?'is-lost':s.active===i?'is-present':''} ${recentPlayerStatus?.seat===seat&&recentPlayerStatus?.slot===i?'just-changed':''}" role="switch" aria-checked="${!lost&&s.active===i}" aria-label="${seat}号${cardLabel(i)}在场状态" data-action="toggleCardStatus" data-seat="${seat}" data-slot="${i}" ${enabled?'':'disabled'}><span>${lost?(g.mode==='dual'?'已倒牌':'已出局'):s.active===i?'在场':'备用'}</span><i aria-hidden="true"></i></button></div>`}).join('')}</div>${s.alive&&!s.canVote?`<div class="result player-flip-status">白痴已翻牌，不可投票<button class="text-action" data-action="restoreFlip" data-seat="${seat}" ${isHistory(g)?'disabled':''}>撤销翻牌</button></div>`:''}<label class="field player-note-field"><span>玩家笔记<small data-player-draft-status>${playerNoteDraft.text===playerNoteDraft.baseline?'已保存':'未保存'}</small></span><textarea class="player-note-editor" data-player-note="${seat}" placeholder="记录该玩家的信息与行动">${esc(playerNoteDraft.text)}</textarea></label><details class="player-skills"><summary>身份技能</summary>${[...new Set(p.cards)].map(id=>`<div><div class="player-skill-title"><strong>${esc(roles[id].name)}</strong><button class="text-action" data-action="editRoleNote" data-id="${id}">身份笔记</button></div><p>${esc(roles[id].skill)}</p></div>`).join('')}</details>`,`<div class="button-row"><button class="secondary" data-action="showPlayer" data-seat="${seat}">${g.mode==='confidence'?'展示下家牌':'展示身份'}</button><button class="primary" data-action="confirmPlayerNote">确定</button></div>`);
+  const cardLabel=i=>g.mode==='dual'?(s.order.indexOf(i)?'下身份':'上身份'):'身份';
+  openSheet(String(seat).padStart(2,'0')+' 号',`<div class="player-pager"><button data-action="adjacentPlayer" data-seat="${seat-1}" aria-label="上一位玩家" ${seat===1?'disabled':''}>${icon('back')}</button><div class="camp-summary"><strong>${info.wolf?'狼人阵营':'好人阵营'}</strong>${info.gold?'<b>金宝宝</b>':info.doubleWolf?'<b>金刚狼</b>':''}</div><button data-action="adjacentPlayer" data-seat="${seat+1}" aria-label="下一位玩家" ${seat===g.players.length?'disabled':''}>${icon('next')}</button></div><div class="player-hand-detail">${s.order.map(i=>{const id=p.cards[i],lost=s.lost.has(i),enabled=g.started&&!isHistory(g)&&(g.mode==='dual'||lost||s.active===i);return `<div class="mini-role ${lost?'lost':s.active===i?'active':''}" data-player-card="${i}"><div><strong>${esc(roles[id].name)}${p.original[i]==='copy'?' <span class="copy-label">复制</span>':''}</strong><small>${cardLabel(i)}${!lost&&g.mode==='dual'?(s.active===i?' · 生效':id==='hiddenwolf'?' · 随狼睁眼':' · 备用'):''}</small></div><button class="status-switch ${lost?'is-lost':'is-present'} ${recentPlayerStatus?.seat===seat&&recentPlayerStatus?.slot===i?'just-changed':''}" role="switch" aria-checked="${!lost}" aria-label="${seat}号${cardLabel(i)}在场状态" data-action="${g.mode==='dual'?'quickCardStatus':'toggleCardStatus'}" data-seat="${seat}" data-slot="${i}" ${enabled?'':'disabled'}><span>${lost?(g.mode==='dual'?'已倒牌':'已出局'):s.active===i?'在场':'存活'}</span><i aria-hidden="true"></i></button>${playerAbilityMarkup(g,p,i)}</div>`}).join('')}</div>${s.alive&&!s.canVote?`<div class="result player-flip-status">白痴已翻牌，不可投票<button class="text-action" data-action="restoreFlip" data-seat="${seat}" ${isHistory(g)?'disabled':''}>撤销翻牌</button></div>`:''}<label class="field player-note-field"><span>玩家笔记<small data-player-draft-status>${playerNoteDraft.text===playerNoteDraft.baseline?'已保存':'未保存'}</small></span><textarea class="player-note-editor" data-player-note="${seat}" placeholder="记录该玩家的信息与行动">${esc(playerNoteDraft.text)}</textarea></label><details class="player-skills"><summary>身份技能</summary>${[...new Set(p.cards)].map(id=>`<div><div class="player-skill-title"><strong>${esc(roles[id].name)}</strong><button class="text-action" data-action="editRoleNote" data-id="${id}">身份笔记</button></div><p>${esc(roles[id].skill)}</p></div>`).join('')}</details>`,`<div class="button-row"><button class="secondary" data-action="showPlayer" data-seat="${seat}">${g.mode==='confidence'?'展示下家牌':'展示身份'}</button><button class="primary" data-action="confirmPlayerNote">确定</button></div>`);
   protectSheet(()=>playerNoteDraft.text!==playerNoteDraft.baseline,renderPlayer);recentPlayerStatus=null;
 }
 function confirmPlayerNote(){
@@ -1940,11 +2185,47 @@ function confirmPlayerNote(){
   if(!save()){g.playerNotes[d.seat]=previous;toast('笔记保存失败，请重试');return}
   d.baseline=d.text;closeSheet();render();toast('笔记已保存');
 }
+function playerAbilityMarkup(g,p,slot){
+  const used=abilityHistory(g,p,slot),role=roleMap(g.config)[p.cards[slot]],stock=roleEffect(role)==='medicine'?potionStock(g,p.seat,slot):null;
+  if(!stock&&!used.length)return '';
+  return `<div class="player-ability-log">${stock?`<p>解药${stock.save?'可用':'已用'} · 毒药${stock.poison?'可用':'已用'}</p>`:''}${used.length?`<ul>${used.map(entry=>`<li>${phaseName(entry.phase)} · ${esc(entry.text)}</li>`).join('')}</ul>`:''}</div>`;
+}
+function quickCardStatus(seat,slot){
+  const g=state.game,p=g.players[seat-1],status=playerStatus(g,p),inDetail=$('sheet').open&&playerNoteDraft?.seat===seat;
+  if(!g.started||isHistory(g))return;
+  const previous=clone({events:g.events,actions:g.actions}),phase=g.phase,label=status.order.indexOf(slot)?'下身份':'上身份';
+  const refresh=()=>{
+    renderGame();
+    if(inDetail&&$('sheet').open)renderPlayer();
+    else document.querySelector(`[data-action="quickCardStatus"][data-seat="${seat}"][data-slot="${slot}"]`)?.focus({preventScroll:true});
+  };
+  const commit=()=>{
+    if(status.lost.has(slot))restoreCard(g,seat,slot);
+    else addDeath(g,seat,'other',{cardSlot:slot});
+    if(!save()){Object.assign(g,previous);toast('保存失败，请重试');return}
+    const after=JSON.stringify([g.events,g.actions]);
+    refresh();
+    toast(seat+' 号'+label+(status.lost.has(slot)?'已恢复':'已倒牌'),{success:true,label:'撤销',action:()=>{
+      if(state.game!==g||g.phase!==phase||isHistory(g)||JSON.stringify([g.events,g.actions])!==after)return toast('记录已更新，请点选身份修改');
+      Object.assign(g,previous);save();refresh();
+    }});
+  };
+  const plan=status.lost.has(slot)?restorationPlan(g,seat,slot):[];
+  if(plan.length>1||plan[0]?.slots.length>1||plan[0]?.actionKey){
+    const change=()=>{
+      if(inDetail&&playerNoteDraft.text!==playerNoteDraft.baseline)return requestCloseSheet(()=>{playerNoteDraft=null;openConfirm()});
+      openConfirm();
+    };
+    const openConfirm=()=>askConfirm('恢复 '+seat+' 号'+label+'？','将同时撤销这次倒牌涉及的关联记录。','确认恢复',()=>{commit();if(inDetail)openPlayer(seat)});
+    change();return;
+  }
+  commit();
+}
 function toggleCardStatus(seat,slot){
   const g=state.game,p=g.players[seat-1],st=playerStatus(g,p);
   if(!g.started||isHistory(g))return;
   if(st.lost.has(slot)){
-    const plan=restorationPlan(g,seat,slot),label=g.mode==='dual'?(slot?'下身份':'上身份'):'身份';
+    const plan=restorationPlan(g,seat,slot),label=g.mode==='dual'?(st.order.indexOf(slot)?'下身份':'上身份'):'身份';
     askConfirm('恢复 '+seat+' 号'+label+'？',(plan[0]?.slots.length>1?'该次出局涉及两张身份，将一并恢复。':'会撤销对应的倒牌或出局记录。')+(plan.length>1?'同时撤销 '+(plan.length-1)+' 条后续或关联记录。':'')+(plan.some(e=>e.reason==='missedWake')?'同时将对应狼人改为已睁眼。':'')+(plan.some(e=>e.actionKey&&e.reason!=='missedWake')?'同时撤回对应的睁眼选择。':''),'确认恢复',()=>{restoreCard(g,seat,slot);recentPlayerStatus={seat,slot};save();render();openPlayer(seat);toast('已恢复',{success:true})});
     $('sheet').dataset.returnPlayer=String(seat);offerSheetBack(()=>openPlayer(seat),'返回玩家');return;
   }
@@ -1960,102 +2241,70 @@ function requestStartGame(){
   const g=state.game,unseen=g.players.filter(p=>!p.shown),begin=()=>{startGame(g);state.tab='flow';setScreen('game')};
   if(!unseen.length){begin();return}
   const seats=unseen.map(p=>revealRecipient(g.mode,p.seat,g.players.length)).sort((a,b)=>a-b);
-  askConfirm('仍然开始游戏？',seats.join('、')+' 号尚未查看身份。'+(g.mode==='dual'?'未确认的上下身份将沿用当前顺序。':''),'确认开始',begin);
+  askConfirm('仍然开始游戏？',seats.join('、')+' 号尚未查看身份。'+(g.mode==='dual'?'未展示的身份将沿用当前顺序。':''),'确认开始',begin);
 }
 function stepActors(id){
   const g=state.game,key=g.phase+':'+id,saved=g.actions[key];
-  if(saved)return saved.actors;
+  if(isHistory(g)&&saved)return saved.actors;
   if(id==='gold')return g.players.filter(p=>playerStatus(g,p).remaining.length===2&&handInfo(p.cards,roleMap(g.config)).gold).map(p=>p.seat);
-  return g.players.filter(p=>correctActor(g,p,id,key)).map(p=>p.seat);
+  return nightActorSeats(g,id,key,saved);
 }
 function openStep(id){
-  const step=getSteps(state.game).find(s=>s.id===id);if(!step)return;
-  if(!step.action){
-    const details={gold:'两张有效身份均为平民的玩家睁眼互认，确认后闭眼。',order:'未展示玩家沿用随机牌序；本局牌序已锁定。',debate:state.game.mode==='confidence'&&state.game.phase===1?'完成两轮发言，再进行放逐投票。':'依次发言后进行放逐投票。',talk1:'依次完成第一轮发言。',talk2:'依次完成第二轮发言，再进行放逐投票。',sheriff:'按开局约定竞选警长，记录警徽归属。',talk:'依次发言，核对仍可发言的玩家。',vote:'按桌规投票，记录实际放逐结果。',skills:'先确认资格，再结算开枪、翻牌与出局技能。终局先后按开局约定。'};
-    const actors=state.game.mode!=='confidence'&&state.game.phase%2===0&&(id==='gold'||roleMap(state.game.config)[id])?stepActors(id):null;
-    openSheet(step.name,`${actors?`<div class="automatic-actors simple-actors">${actors.length?actors.map(n=>`<span>${String(n).padStart(2,'0')}<small>号</small></span>`).join(''):'<p class="empty">无对应玩家</p>'}</div>`:''}<div class="skill-preview">${esc(details[id]||step.hint)}</div>${id==='debate'&&!isHistory(state.game)?'<button class="secondary full-width vote-open" data-action="voteOut">选择放逐玩家</button>':''}`,isHistory(state.game)?'<button class="secondary full-width" data-action="closeSheet">关闭</button>':`<button class="primary" data-action="finishSimple" data-id="${id}">标记完成</button>`);return;
+  const g=state.game,step=getSteps(g).find(s=>s.id===id);
+  if(!step)return;
+  if(g.phase%2===0){
+    if($('sheet').open)closeSheet();
+    state.tab='flow';save();renderGame();
+    const panel=$('night-'+id);
+    panel?.scrollIntoView({block:'start'});
+    panel?.querySelector('h3')?.focus({preventScroll:true});
+    return;
   }
-  const g=state.game,key=g.phase+':'+id,saved=g.actions[key];
-  actionContext={id,key,step};
-  actionDraft=saved?{...clone(saved),records:clone(actionRecords(g,saved,key))}:{actors:g.mode==='confidence'?[]:g.players.filter(p=>correctActor(g,p,id,key)).map(p=>p.seat),target:'',potion:'none',info:'',records:[]};
-  if(g.mode!=='confidence'&&!saved)actionDraft.actors=g.players.filter(p=>correctActor(g,p,id,key)).map(p=>p.seat);
-  actionBaseline='';renderAction();
+  openSheet(step.name,`<div class="skill-preview">${esc(step.hint)}</div>${id==='debate'&&!isHistory(g)?'<button class="secondary full-width vote-open" data-action="voteOut">选择放逐玩家</button>':''}`,isHistory(g)?'<button class="secondary full-width" data-action="closeSheet">关闭</button>':`<button class="primary" data-action="finishSimple" data-id="${id}">标记完成</button>`);
 }
-function currentCorrectActors(){return state.game.mode==='confidence'?actionDraft.actors.filter(seat=>correctActor(state.game,state.game.players[seat-1],actionContext.id,actionContext.key)):actionDraft.actors}
-function actionAllowed(){
-  const g=state.game,id=actionContext.id;
-  return currentCorrectActors().length>0&&!(g.mode==='confidence'&&g.phase===0&&(id==='wolves'||g.config.rules.firstGod==='confirm'));
-}
-function draftRecord(seat){
-  if(!actionDraft.records)actionDraft.records=[];
-  let record=actionDraft.records.find(r=>Number(r.seat)===seat);
-  if(!record){record={seat,target:'',potion:'none',info:'',result:''};actionDraft.records.push(record)}
-  return record;
-}
-function targetOptions(target,actorSeat,kind){
-  const g=state.game;
-  return g.players.filter(p=>playerStatus(g,p,actionContext.key).alive||String(p.seat)===String(target)).map(p=>{
-    const selfDenied=p.seat===actorSeat&&(kind==='inspect'||(kind==='save'&&(g.config.rules.witchSelf==='never'||(g.config.rules.witchSelf==='first'&&g.phase>firstNightIndex(g)))));
-    return `<option value="${p.seat}" ${String(target)===String(p.seat)?'selected':''} ${selfDenied?'disabled':''}>${p.seat} 号${selfDenied?' · 不可选':''}</option>`;
-  }).join('');
-}
-function renderAction(){
-  const g=state.game,{id,key,step}=actionContext,roles=roleMap(g.config),readonly=isHistory(g),selected=actionDraft.actors,correct=currentCorrectActors();
-  const wrong=g.mode==='confidence'?selected.filter(n=>!correct.includes(n)):[];
-  const sleeping=id==='wolves'&&!readonly?sleepingWolves(g,selected,key):[];
-  const allowed=actionAllowed(),firstNoKnife=g.mode==='confidence'&&g.phase===0&&id==='wolves';
-  const effect=id==='wolves'?'team':roleEffect(roles[id]);
-  const preview=id==='wolves'?(firstNoKnife?'狼人请睁眼。首夜无刀，仅确认实际睁眼者。':g.mode==='confidence'?'狼人请睁眼，共同确认刀口。无人正确睁眼则为空刀。':'狼人请睁眼，共同确认刀口。'):(roles[id]?.skill||step.hint);
-  let fields='';
-  if(id==='wolves')fields=`${targetControl(actionDraft.target,null,'team',null,'刀口记录',readonly||!allowed,firstNoKnife?'首夜无刀':'空刀')}`;
-  else if(!correct.length)fields='<p class="empty">'+(g.mode==='confidence'?'没有此身份正确睁眼，不能发动技能。':'当前没有可行动的玩家。')+'</p>';
-  else fields=correct.map(seat=>{
-    const record=draftRecord(seat),p=g.players[seat-1],slot=playerStatus(g,p,key).active,stock=potionStock(g,seat,slot,key);
-    let html=`<section class="actor-record ${correct.length===1?'single-actor-record':''}"><h3><b>${String(seat).padStart(2,'0')}</b> 号 · ${esc(roles[id].name)}</h3>`;
-    if(effect==='medicine'){
-      html+=`<div class="medicine-choices">${[['none','不用药'],['save','解药'],['poison','毒药']].map(([v,name])=>`<button class="${record.potion===v?'active':''}" data-action="potion" data-seat="${seat}" data-value="${v}" aria-pressed="${record.potion===v}" ${readonly||!allowed||(v!=='none'&&!stock[v])||(v==='save'&&g.mode==='confidence'&&g.phase===0)?'disabled':''}>${name}${v!=='none'&&!stock[v]?' · 已用':''}</button>`).join('')}</div>`;
-    }
-    if(!['text','status'].includes(effect)&&(effect!=='medicine'||record.potion!=='none')){
-      const kind=effect==='medicine'?record.potion:effect;
-      html+=`${targetControl(record.target,seat,kind,seat,effect==='inspect'?'查验目标':effect==='medicine'?'用药目标':'行动目标',readonly||!allowed)}<div id="record-result-${seat}">${recordResultMarkup(seat)}</div>`;
-    }else if(effect==='status')html+='<p class="small muted status-copy">确认身份与状态，无需选择目标。</p>';
-    if(correct.length>1||effect==='text')html+=`<label class="field"><span>${esc(roles[id].recordLabel||seat+' 号行动记录')}</span><textarea class="short" data-record-field="info" data-seat="${seat}" ${readonly?'disabled':''}>${esc(record.info)}</textarea></label>`;
-    return html+'</section>';
-  }).join('');
-  openSheet(step.name,`<div class="action-context"><span>${phaseName(g.phase)}</span><span>${MODE_NAMES[g.mode]}</span></div>${readonly?'<div class="history-banner">历史行动 · 仅供查看</div>':''}<details class="callout-details"><summary>技能与口播</summary><p>${esc(preview)}</p></details><div class="section actor-section"><div class="section-head"><h3>${g.mode==='confidence'?'实际睁眼者':readonly||g.actions[key]?'行动时玩家':'本环节行动者'}</h3><span class="small muted">${g.mode==='confidence'?'点选号码':'按身份确定'}</span></div>${g.mode==='confidence'?`<div class="actor-grid">${g.players.map(p=>{const s=playerStatus(g,p,key),bad=wrong.includes(p.seat);return `<button class="actor ${selected.includes(p.seat)?'selected':''} ${bad?'wrong':''}" data-action="actor" data-seat="${p.seat}" aria-pressed="${selected.includes(p.seat)}" ${readonly||!s.alive?'disabled':''}>${p.seat}</button>`}).join('')}</div>`:`<div class="automatic-actors">${correct.length?correct.map(n=>`<span>${String(n).padStart(2,'0')}<small>号</small></span>`).join(''):'<p class="empty">无</p>'}</div>`}${wrong.length?`<div class="alert">${wrong.map(n=>n+' 号').join('、')} 睁眼身份不符；确认后暴毙，无遗言。</div>`:''}</div>${fields}<div id="action-result">${actionResultMarkup()}</div>${effect==='text'&&correct.length?'':`<label class="field"><span>行动信息</span><textarea class="short" data-action-field="info" placeholder="结果、技能与结算提醒" ${readonly?'disabled':''}>${esc(actionDraft.info)}</textarea></label>`}`,readonly?'<button class="secondary full-width" data-action="closeSheet">关闭</button>':'<button class="primary" data-action="saveAction">确认行动</button>');
-  if(!readonly){if(wrong.length+sleeping.length)$('sheet').querySelector('[data-action=saveAction]').textContent='确认行动 · '+(wrong.length+sleeping.length)+' 人出局';if(!actionBaseline)actionBaseline=JSON.stringify(actionDraft);protectSheet(()=>JSON.stringify(actionDraft)!==actionBaseline,renderAction)}
-}
-function recordResultMarkup(seat){
-  const g=state.game,record=draftRecord(seat),r=roleMap(g.config)[actionContext.id];
-  const prior=g.actions[actionContext.key]?.records?.find(r=>r.seat===seat),result=Number(prior?.target)===Number(record.target)&&prior?.result?prior.result:record.target?seerResult(g,g.players[Number(record.target)-1]):'';
-  if(roleEffect(r)==='inspect'&&record.target&&actionAllowed())return `<div class="result inspect-result"><span>${String(record.target).padStart(2,'0')}<small>号</small></span><strong>${esc(result)}</strong></div>`;
-  return '';
-}
-function actionResultMarkup(){
-  const g=state.game,id=actionContext.id;
-  const sleeping=id==='wolves'&&!isHistory(g)?sleepingWolves(g,actionDraft.actors,actionContext.key):[];
-  const penalty=sleeping.length?'<div class="alert">'+sleeping.map(n=>n+' 号').join('、')+' 狼人未睁眼；确认后惩罚出局。</div>':'';
-  if(g.mode==='confidence'&&g.phase===0&&id==='wolves')return '<div class="result">首夜无刀</div>';
-  if(id==='wolves'&&!currentCorrectActors().length)return penalty+'<div class="result">'+(g.mode==='confidence'?'空刀 · 没有狼人正确睁眼':'空刀 · 当前没有可行动的狼人')+'</div>';
-  if(!actionAllowed()&&g.mode==='confidence'&&g.phase===0&&g.config.rules.firstGod==='confirm')return '<div class="result">首夜仅确认，不使用技能</div>';
-  return penalty;
-}
-function saveAction(){
-  try{
-    const result=recordAction(state.game,actionContext.id,actionDraft);
-    const name=actionContext.step.name;toggleDone(actionContext.id,true);save();closeSheet();renderGame();
-    recordedFeedback(name,[result.wrong.length?result.wrong.map(n=>n+'号').join('、')+' 暴毙，无遗言':'',result.sleeping.length?result.sleeping.map(n=>n+'号').join('、')+' 未睁眼，惩罚出局':''].filter(Boolean).join('；'));
-  }catch(e){toast(e.message)}
-}
-
 function recordedFeedback(name,warning=''){
   const next=getSteps(state.game).find(s=>!isDone(s.id));
   toast(warning||(name||'本项')+'已记录',next?{label:'下一项',action:()=>openStep(next.id)}:{});
 }
 function requestAdvance(){
-  const g=state.game,advance=()=>{g.phase+=1;g.maxPhase=Math.max(g.phase,g.maxPhase);state.tab='flow';save();renderGame();clearToast()};
+  const g=state.game;
+  if(g.phase%2===0){openNightReview();return}
   const unfinished=getSteps(g).filter(s=>!isDone(s.id));
-  if(unfinished.length){confirmTask=advance;openSheet('进入'+phaseName(g.phase+1)+'？',`<div class="advance-summary"><strong>${unfinished.length} 项未完成</strong><ul>${unfinished.map(s=>'<li>'+esc(s.name)+'</li>').join('')}</ul></div>`,`<div class="button-row"><button class="secondary" data-action="closeSheet">继续本阶段</button><button class="primary" data-action="confirmTask">进入下一阶段</button></div>`)}else advance();
+  if(unfinished.length){confirmTask=advancePhase;openSheet('进入'+phaseName(g.phase+1)+'？',`<div class="advance-summary"><strong>${unfinished.length} 项未完成</strong><ul>${unfinished.map(s=>'<li>'+esc(s.name)+'</li>').join('')}</ul></div>`,`<div class="button-row"><button class="secondary" data-action="closeSheet">继续本阶段</button><button class="primary" data-action="confirmTask">进入下一阶段</button></div>`)}else advancePhase();
+}
+function advancePhase(){
+  const g=state.game;
+  g.phase+=1;g.maxPhase=Math.max(g.phase,g.maxPhase);state.tab='flow';save();renderGame();clearToast();
+}
+function openNightReview(){
+  const g=state.game,roles=roleMap(g.config),result=nightOutcome(g),existing=g.events.filter(e=>e.phase===g.phase&&e.slots.length);
+  const rows=events=>events.map(e=>{
+    const p=g.players[e.seat-1],slots=cardOrder(p,g.phase),names=e.slots.map(slot=>(g.mode==='dual'?(slots.indexOf(slot)?'下身份 ':'上身份 '):'')+roles[p.cards[slot]].name);
+    return `<li><strong>${e.seat} 号 · ${esc(names.join('、'))}</strong><span>${DEATH_NAMES[e.reason]}${e.reason==='wolf'&&e.slots.some(slot=>p.cards[slot]==='hunter')?' · 猎人可开枪':''}</span></li>`;
+  }).join('');
+  const out=g.players.filter((p,i)=>!result.players[i].alive&&playerStatus(g,p,null,g.phase-1).alive).map(p=>p.seat+' 号');
+  const involved=getSteps(g).filter(step=>{
+    if(!step.action)return false;
+    const key=g.phase+':'+step.id,a=g.actions[key];
+    if(g.mode==='confidence'&&!a)return true;
+    const actors=g.mode==='confidence'?a.correctActors:stepActors(step.id);
+    if(!actors.length)return false;
+    if(!a)return true;
+    if(step.id==='wolves')return a.entered===false;
+    if(roleEffect(roles[step.id])==='status')return false;
+    const records=actionRecords(g,a,key);
+    return actors.some(seat=>!records.some(r=>r.seat===seat&&r.entered!==false));
+  });
+  openSheet('天亮 · 昨夜结算',`<p class="dawn-summary">${out.length?out.join('、')+' 完全出局':result.events.length||existing.length?'有倒牌，无玩家完全出局':'根据已录入的行动，暂无倒牌'}</p>${result.events.length?`<h3>待录入</h3><ul class="dawn-events">${rows(result.events)}</ul>`:''}${existing.length?`<h3>已录入</h3><ul class="dawn-events">${rows(existing)}</ul>`:''}${result.notes.map(note=>`<p class="night-hint">${esc(note)}</p>`).join('')}${involved.length?`<p class="night-hint">尚无记录：${esc(involved.map(step=>step.name).join('、'))}</p>`:''}`,`<div class="button-row"><button class="secondary" data-action="manualNight">改为手动录入</button><button class="primary" data-action="acceptNight">确认录入，天亮</button></div>`);
+}
+function beginManualNight(){
+  closeSheet();state.game.manualNight=state.game.phase;state.tab='players';state.filter='all';state.playerRole='all';save();renderGame();
+}
+function finishNight(accept){
+  const g=state.game;
+  if(isHistory(g)||g.phase%2)return;
+  if(accept)g.events.push(...nightOutcome(g).events);
+  delete g.manualNight;closeSheet();advancePhase();
 }
 
 function eligibleFinishSources(){
@@ -2074,14 +2323,16 @@ function deathReasonDisabled(id){
   return (id==='wolf'&&g.mode==='confidence'&&g.phase===0)||(id==='explode'&&(g.phase%2===0||!handInfo(p.cards,roleMap(g.config)).wolf||(g.mode==='confidence'&&!awakenedWolves(g).has(p.seat))));
 }
 function renderDeath(){
-  const g=state.game,alive=g.players.filter(p=>playerStatus(g,p).alive),finish=eligibleFinishSources(),shots=eligibleShotSources(g),blasts=eligibleWhiteBlastSources(g);
-  const options=Object.entries(DEATH_NAMES).filter(([id])=>!['idiotFlip','missedWake',...(g.mode==='confidence'?[]:['miswake'])].includes(id)&&(id!=='finish'||finish.length)&&(id!=='shot'||shots.length)&&(id!=='whiteblast'||blasts.length));
+  const g=state.game,alive=g.players.filter(p=>playerStatus(g,p).alive),finish=eligibleFinishSources(),shots=eligibleShotSources(g),blasts=eligibleWhiteBlastSources(g),duels=eligibleDuelSources(g);
+  const options=Object.entries(DEATH_NAMES).filter(([id])=>!['idiotFlip','missedWake',...(g.mode==='confidence'?[]:['miswake'])].includes(id)&&(id!=='finish'||finish.length)&&(id!=='shot'||shots.length)&&(id!=='whiteblast'||blasts.length)&&(id!=='duel'||duels.length));
   if(deathReasonDisabled(deathContext.reason))deathContext.reason='other';
   const p=g.players[deathContext.seat-1],s=playerStatus(g,p),r=roleMap(g.config)[p.cards[s.active]];
   if(deathContext.reason==='shot'&&shots.length===1&&!deathContext.sourceEventId)deathContext.sourceEventId=shots[0].eventId;
   if(deathContext.reason==='whiteblast'&&blasts.length===1&&!deathContext.sourceEventId)deathContext.sourceEventId=blasts[0].eventId;
-  openSheet(deathContext.fixedSeat?'确认 '+p.seat+' 号'+(g.mode==='dual'?'倒牌':'出局'):'记录'+(g.mode==='dual'?'倒牌':'出局'),`${deathContext.fixedSeat?`<div class="status-target"><strong>${esc(r.name)}</strong><span>${g.mode==='dual'?(s.active?'下身份':'上身份'):'身份'}</span></div>`:`<div class="section-head"><h3>选择玩家</h3><span class="small muted">${deathContext.seat} 号 · ${esc(r.name)}</span></div><div class="death-seat-grid">${alive.map(p=>`<button class="actor ${deathContext.seat===p.seat?'selected':''}" data-action="deathSeat" data-seat="${p.seat}" aria-pressed="${deathContext.seat===p.seat}">${p.seat}</button>`).join('')}</div>`}<h3 class="reason-heading">原因<span>仅主持人可见</span></h3><div class="reason-grid">${options.map(([id,name])=>`<button class="reason ${deathContext.reason===id?'active':''}" data-action="deathReason" data-value="${id}" aria-pressed="${deathContext.reason===id}" ${deathReasonDisabled(id)?'disabled':''}>${name}</button>`).join('')}</div>
+  if(deathContext.reason==='duel'&&duels.length===1&&!deathContext.sourceSeat)deathContext.sourceSeat=duels[0].seat;
+  openSheet(deathContext.fixedSeat?'确认 '+p.seat+' 号'+(g.mode==='dual'?'倒牌':'出局'):'记录'+(g.mode==='dual'?'倒牌':'出局'),`${deathContext.fixedSeat?`<div class="status-target"><strong>${esc(r.name)}</strong><span>${g.mode==='dual'?(s.order.indexOf(s.active)?'下身份':'上身份'):'身份'}</span></div>`:`<div class="section-head"><h3>选择玩家</h3><span class="small muted">${deathContext.seat} 号 · ${esc(r.name)}</span></div><div class="death-seat-grid">${alive.map(p=>`<button class="actor ${deathContext.seat===p.seat?'selected':''}" data-action="deathSeat" data-seat="${p.seat}" aria-pressed="${deathContext.seat===p.seat}">${p.seat}</button>`).join('')}</div>`}<h3 class="reason-heading">原因<span>仅主持人可见</span></h3><div class="reason-grid">${options.map(([id,name])=>`<button class="reason ${deathContext.reason===id?'active':''}" data-action="deathReason" data-value="${id}" aria-pressed="${deathContext.reason===id}" ${deathReasonDisabled(id)?'disabled':''}>${name}</button>`).join('')}</div>
   ${deathContext.reason==='finish'?`<label class="field"><span>发动完杀的金刚狼 · 限一次</span><select data-death-field="sourceSeat"><option value="">请选择</option>${finish.map(p=>`<option value="${p.seat}" ${Number(deathContext.sourceSeat)===p.seat?'selected':''}>${p.seat} 号</option>`).join('')}</select></label>`:''}
+  ${deathContext.reason==='duel'?`<label class="field"><span>发起决斗的骑士</span><select data-death-field="sourceSeat"><option value="">请选择</option>${duels.map(p=>`<option value="${p.seat}" ${Number(deathContext.sourceSeat)===p.seat?'selected':''}>${p.seat} 号</option>`).join('')}</select></label>`:''}
   ${deathContext.reason==='whiteblast'?`<label class="field"><span>自爆的白狼王</span><select data-death-field="sourceEventId"><option value="">请选择</option>${blasts.map(source=>`<option value="${source.eventId}" ${deathContext.sourceEventId===source.eventId?'selected':''}>${source.seat} 号</option>`).join('')}</select></label>`:''}
   ${deathContext.reason==='shot'?`<label class="field"><span>开枪的猎人</span><select data-death-field="sourceEventId"><option value="">请选择</option>${shots.map(source=>`<option value="${source.eventId}" ${deathContext.sourceEventId===source.eventId?'selected':''}>${source.seat} 号 · ${esc(source.name)}</option>`).join('')}</select></label>`:''}
   ${deathContext.reason==='miswake'?'<div class="alert">睁错眼暴毙，没有遗言。</div>':''}
@@ -2091,7 +2342,8 @@ function renderDeath(){
 }
 function saveDeath(){
   try{
-    const e=addDeath(state.game,Number(deathContext.seat),deathContext.reason,{...(deathContext.reason==='finish'?{sourceSeat:Number(deathContext.sourceSeat)}:{}),...(['shot','whiteblast'].includes(deathContext.reason)?{sourceEventId:deathContext.sourceEventId}:{}),...(deathContext.reason==='miswake'?{noLastWords:true}:{})});
+    if(deathContext.reason==='duel'&&!deathContext.sourceSeat)throw new Error('请选择发起决斗的骑士');
+    const e=addDeath(state.game,Number(deathContext.seat),deathContext.reason,{...(['finish','duel'].includes(deathContext.reason)?{sourceSeat:Number(deathContext.sourceSeat)}:{}),...(['shot','whiteblast'].includes(deathContext.reason)?{sourceEventId:deathContext.sourceEventId}:{}),...(deathContext.reason==='miswake'?{noLastWords:true}:{})});
     const back=deathContext.returnPlayer;if(back)recentPlayerStatus={seat:back,slot:e.slots[0]};save();closeSheet();render();if(back)openPlayer(back);toast(e.reason==='idiotFlip'?e.seat+' 号翻牌，仍在场':e.seat+' 号已记录',{success:true});
   }catch(e){toast(e.message)}
 }
@@ -2107,11 +2359,11 @@ function openRules(){
   let rules=[];
   if(mode==='standard')rules=['好人淘汰全部狼人获胜；狼人淘汰全部平民或全部神职获胜。','首夜按所选身份确认，之后按夜间顺序行动。',r.sheriff?'首日进行警长竞选，之后发言与放逐投票。':'本局不竞选警长。',self+'。两瓶药各限一次，同夜不能双用；解药用尽后不再向女巫报刀口。','白痴被放逐时翻牌留场、失去投票权。猎人仅在狼刀或放逐倒牌时有开枪资格；中毒、睁错眼或被枪带走不触发。终局与技能先后按桌规。'];
   if(mode==='dual'){
-    rules=['每人两张身份；上身份生效，倒牌后下身份解锁。两张都倒后玩家出局。',r.order==='player'?'玩家查看时可交换上下身份，确认后锁定。开始记录前主持人仍可调配。':'按发牌顺序锁定上下身份；开始记录前主持人仍可调配。','任一张有效身份为狼人，该玩家属于狼人阵营。复刻牌复制另一张并置于下身份。'+'生效狼牌或仍持有隐狼牌的玩家必须随狼队睁眼。','金宝宝为两张有效身份均是平民的玩家，至少一人。'+(r.forbidWolfSeer?'狼与预言家不能同手。':''),'好人'+(r.goodWin==='awakeWolves'?'清空所有可睁眼的狼人':'清空全部狼牌')+'获胜；狼人'+(r.win==='edge'?'清空全部金宝宝或全部神牌':'清空全部金宝宝')+'获胜。',r.king==='finish'?'金刚狼可完杀一次，一次带走目标剩余两张身份；发动前两张狼牌都须在场。':r.king==='checkGood'?'金刚狼上牌查为好人，下身份按当前狼牌判定。':'金刚狼按普通双狼处理，不额外获得技能。',r.singleLoss==='phase'?'同一阶段最多倒一张牌，完杀例外。':r.singleLoss==='round'?'同一整轮最多倒一张牌，完杀例外。':'同轮可多次倒牌。',r.silence?'夜间首张身份倒牌后，白天禁言、禁票一轮。':'仍有身份的玩家可正常发言与投票。',self+'。预言家查验'+(r.seerCheck==='faction'?'两牌最终阵营。':'当前生效身份；隐狼本牌验好。')];
+    rules=['每人两张身份；上身份生效，倒牌后下身份解锁。两张都倒后玩家出局。','随时可交换上下身份；已倒牌状态和技能记录随原牌保留。','任一张有效身份为狼人，该玩家属于狼人阵营。复制牌继承另一张牌的身份及技能，初始发在下身份。'+'生效狼牌或仍持有隐狼牌的玩家必须随狼队睁眼。','金宝宝为两张有效身份均是平民的玩家，至少一人。'+(r.forbidWolfSeer?'狼与预言家不能同手。':''),'好人'+(r.goodWin==='awakeWolves'?'清空所有可睁眼的狼人':'清空全部狼牌')+'获胜；狼人'+(r.win==='edge'?'清空全部金宝宝或全部神牌':'清空全部金宝宝')+'获胜。',r.king==='finish'?'金刚狼可完杀一次，一次带走目标剩余两张身份；发动前两张狼牌都须在场。':r.king==='checkGood'?'金刚狼上牌查为好人，下身份按当前狼牌判定。':'金刚狼按普通双狼处理，不额外获得技能。',r.singleLoss==='phase'?'同一阶段最多倒一张牌，完杀例外。':r.singleLoss==='round'?'同一整轮最多倒一张牌，完杀例外。':'同轮可多次倒牌。',r.silence?'夜间首张身份倒牌后，白天禁言、禁票一轮。':'仍有身份的玩家可正常发言与投票。',self+'。预言家查验'+(r.seerCheck==='faction'?'两牌最终阵营。':'当前生效身份；隐狼本牌验好。')];
   }
   if(mode==='confidence')rules=['每位玩家查看下家的底牌：点击自己号码 +1 的号码牌；末位玩家点击 1 号。','完全跳过首夜，从第一天开始；两轮发言后进行放逐投票。','没有警长竞选。好人淘汰全部狼人，狼人淘汰全部平民或全部神职获胜。','夜间按身份环节叫醒。正确睁眼者可行使技能；睁错眼者暴毙，没有遗言。','预言家查验真实底牌。狼人的底牌始终查为狼人，与是否睁眼无关。','没有狼人正确睁眼，视为空刀。已正确睁眼的狼可在白天自爆。','第二天及之后天亮时只宣布哪些人出局，不向玩家展示死亡原因。',self.replace('首夜','首个实际夜晚')+'。开局不安排任何夜间行动。'];
   if(mode==='confidence')rules.splice(6,0,r.wolfNoWakePenalty!==false?'狼未睁眼惩罚出局已开启：狼人环节未睁眼的在场狼人直接出局。':'狼未睁眼惩罚出局已关闭：未睁眼的狼人不因此出局。');
-  rules.push('行动目标与实际倒牌分别记录；守护、魅惑、连锁技能和胜负由主持人按局况确认。');
+  rules.push('天亮时核对狼刀、守护和用药结算。牵连技能和胜负按本局桌规处理。');
   const sources=mode==='dual'?`<a href="https://zydwz2001.github.io/two-identities-werewolf/" target="_blank" rel="noreferrer">5–8 人牌库</a><a href="https://www.langrensha.net/strategy/2022092701.html" target="_blank" rel="noreferrer">双身份版本一</a><a href="https://zhuanlan.zhihu.com/p/2078496581888881121" target="_blank" rel="noreferrer">双身份版本二</a>`:mode==='standard'?`<a href="https://werewolves.games/yu-nv-lie-bai/" target="_blank" rel="noreferrer">预女猎白参考</a>`:'按本局约定';
   openSheet(MODE_NAMES[mode]+' · 本局规则',`<div class="rule-copy"><ol>${rules.map(text=>'<li>'+esc(text)+'</li>').join('')}</ol></div><div class="rule-divider"><h3 style="margin-bottom:12px">身份技能</h3>${c.roles.filter(role=>role.count).map(role=>`<div style="margin-top:13px"><strong class="small">${esc(role.name)} ×${role.count}</strong><p class="small muted" style="line-height:1.75;margin-top:4px">${esc(role.skill)}</p></div>`).join('')}</div><div class="source-links">${sources}</div>`);
 }
@@ -2119,20 +2371,18 @@ function syncModalState(){document.documentElement.classList.toggle('modal-open'
 function updateViewport(){
   const vv=window.visualViewport,h=vv?.height||window.innerHeight,top=vv?.offsetTop||0,gap=Math.max(0,window.innerHeight-h-top);
   document.documentElement.style.setProperty('--view-height',h+'px');
-  document.documentElement.style.setProperty('--view-top',top+'px');
   document.documentElement.style.setProperty('--keyboard-gap',gap+'px');
   document.body.classList.toggle('keyboard-open',gap>120&&document.activeElement?.matches('input,textarea,select'));
 }
 
 function inputRecord(el){
+  if(el.dataset.nightField==='info')recordNightInput(el);
   if(el.dataset.noteKind){const g=state.game,key=el.dataset.noteKey;if(el.dataset.noteKind==='phase')g.notes[key].text=el.value;else if(el.dataset.noteKind==='role')g.roleNotes[key]=el.value;else g.playerNotes[key]=el.value;queueSave()}
   if(el.matches('[data-note-search]')){state.noteQuery=el.value;state.journalFolds={};refreshJournal();queueSave()}
   if(el.matches('[data-phase-note]')){phaseNote().text=el.value;queueSave()}
   if(el.dataset.roleNote){state.game.roleNotes[el.dataset.roleNote]=el.value;queueSave()}
   if(el.dataset.playerNote&&playerNoteDraft){playerNoteDraft.text=el.value;const status=$('sheet').querySelector('[data-player-draft-status]');if(status)status.textContent=playerNoteDraft.text===playerNoteDraft.baseline?'已保存':'未保存'}
   if(el.dataset.roleEdit)roleDraft[el.dataset.roleEdit]=['count','order'].includes(el.dataset.roleEdit)?Number(el.value):el.value;
-  if(el.dataset.actionField){actionDraft[el.dataset.actionField]=el.value;if($('action-result'))$('action-result').innerHTML=actionResultMarkup()}
-  if(el.dataset.recordField){const seat=Number(el.dataset.seat),r=draftRecord(seat);r[el.dataset.recordField]=el.value;if($('record-result-'+seat))$('record-result-'+seat).innerHTML=recordResultMarkup(seat)}
 }
 document.addEventListener('click',async event=>{
   rememberView();
@@ -2143,7 +2393,6 @@ document.addEventListener('click',async event=>{
     switch(action){
       case 'chooseGame':setScreen('config');break;
       case 'quickMode':state.mode=value;setScreen('config');break;
-      case 'chooseTarget':chooseActionTarget(button,Number(seat),value);break;
       case 'resume':state.mode=state.game.mode;setScreen(state.game.started?'game':'deal');break;
       case 'back':goBack();break;
       case 'rules':openRules();break;
@@ -2167,7 +2416,7 @@ document.addEventListener('click',async event=>{
       case 'revealNext':{const recipient=nextRecipient();if(recipient)showReveal(revealTarget(state.game.mode,recipient,state.game.players.length));break}
       case 'uncover':revealContext.phase='shown';renderReveal();break;
       case 'coverReveal':revealContext.phase='cover';renderReveal();break;
-      case 'swapCards':{const p=state.game.players[revealContext.targetSeat-1];if(!p.locked){const boxes=Array.from($('reveal').querySelectorAll('.identity')).map(el=>el.getBoundingClientRect());p.cards.reverse();p.original.reverse();save();renderReveal();animateCardSwap(boxes)}break}
+      case 'swapCards':updateRevealOrder();break
       case 'confirmReveal':confirmReveal(button.dataset.next==='yes');break;
       case 'closeReveal':closeReveal();break;
       case 'fullscreen':if(!document.fullscreenElement&&document.documentElement.requestFullscreen)await document.documentElement.requestFullscreen().catch(()=>{});else if(document.fullscreenElement)await document.exitFullscreen();break;
@@ -2180,13 +2429,16 @@ document.addEventListener('click',async event=>{
       case 'prevPhase':state.game.phase=Math.max(0,state.game.phase-1);save();renderGame();break;
       case 'forwardPhase':state.game.phase=Math.min(state.game.maxPhase,state.game.phase+1);save();renderGame();break;
       case 'latestPhase':state.game.phase=state.game.maxPhase;save();renderGame();break;
-      case 'advance':requestAdvance();break;
+      case 'advance':requestAdvance();break
+      case 'nightWake':recordNightInput(button);break
+      case 'acceptNight':finishNight(true);break
+      case 'manualNight':beginManualNight();break
+      case 'finishManualNight':finishNight(false);break
+      case 'reviewNight':openNightReview();break
+      case 'quickCardStatus':quickCardStatus(Number(seat),Number(button.dataset.slot));break;
       case 'checkStep':if(!isHistory(state.game)){toggleDone(id);renderGame()}break;
       case 'openStep':openStep(id);break;
       case 'finishSimple':if(!isHistory(state.game)){const name=getSteps(state.game).find(s=>s.id===id)?.name;toggleDone(id,true);closeSheet();renderGame();recordedFeedback(name)}break;
-      case 'actor':{if(isHistory(state.game)||state.game.mode!=='confidence')break;const n=Number(seat);actionDraft.actors=actionDraft.actors.includes(n)?actionDraft.actors.filter(x=>x!==n):actionDraft.actors.concat([n]);renderAction();break}
-      case 'potion':draftRecord(Number(seat)).potion=value;draftRecord(Number(seat)).target='';renderAction();break;
-      case 'saveAction':saveAction();break;
       case 'playerFilter':state.filter=value;save();render();break;
       case 'player':playerNoteDraft=null;openPlayer(Number(seat));break;
       case 'adjacentPlayer':requestCloseSheet(()=>{playerNoteDraft=null;openPlayer(Number(seat))});break;
@@ -2199,7 +2451,7 @@ document.addEventListener('click',async event=>{
       case 'voteOut':openDeath(null,{reason:'vote'});break;
       case 'death':openDeath(Number(seat)||null);break;
       case 'deathSeat':deathContext.seat=Number(seat);renderDeath();break;
-      case 'deathReason':deathContext.reason=value;renderDeath();break;
+      case 'deathReason':Object.assign(deathContext,{reason:value,sourceSeat:'',sourceEventId:''});renderDeath();break;
       case 'saveDeath':saveDeath();break;
       case 'undoEvent':requestRestoreEvent(id);break;
       case 'editAwake':openStep(id);break;
@@ -2237,6 +2489,7 @@ document.addEventListener('input',event=>inputRecord(event.target));
 document.addEventListener('change',event=>{
   const el=event.target;
   rememberView();inputRecord(el);
+  if(el.dataset.nightField&&el.dataset.nightField!=='info')recordNightInput(el);
   if(el.dataset.countInput){
     const value=Number(el.value),kind=el.dataset.countInput,min=kind==='players'?3:0,max=kind==='players'?24:48;
     if(!el.value.trim()||!Number.isInteger(value)||value<min||value>max){toast('请输入 '+min+'–'+max+' 的整数');renderConfig();return}
